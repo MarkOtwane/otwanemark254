@@ -178,13 +178,13 @@
 		</nav>
 
 		<!-- Hero Section -->
-		<header class="relative min-h-screen flex items-center pt-20 overflow-hidden" id="home">
-			<div class="absolute inset-0 -z-10 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10"></div>
-			<div class="absolute -top-40 -right-32 w-[36rem] h-[36rem] rounded-full bg-primary/10 blur-3xl -z-10"></div>
-			<div class="absolute -bottom-40 -left-32 w-[30rem] h-[30rem] rounded-full bg-secondary/10 blur-3xl -z-10"></div>
+		<header class="hero-section relative min-h-screen flex items-center overflow-hidden" id="home">
+			<div class="hero-layout relative z-10 max-w-container-max mx-auto px-gutter">
+				<div class="hero-portrait-column flex justify-center reveal delay-200">
+					<img class="hero-photo" src="./mark.png" alt="Mark Otwane - Software Engineer" width="1000" height="1500" loading="eager" fetchpriority="high" />
+				</div>
 
-			<div class="relative z-10 max-w-container-max mx-auto px-gutter grid lg:grid-cols-2 gap-stack-lg items-center">
-				<div class="reveal">
+				<div class="hero-copy reveal">
 					<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary mb-6" id="hero-availability">
 						<span class="material-symbols-outlined text-sm material-symbols-filled">verified</span>
 						<span class="font-label-caps text-label-caps">AVAILABLE FOR OPPORTUNITIES</span>
@@ -203,7 +203,7 @@
 						A man of Limitless Possibilities.<br><span class="font-bold">#give_it_all</span>
 					</p>
 
-					<div class="flex flex-wrap gap-4 mb-10">
+					<div class="hero-actions flex flex-wrap gap-4 mb-10">
 						<a
 							class="px-8 py-3 bg-gradient-to-r from-[#6366f1] to-[#0ea5e9] text-white font-bold rounded-lg hover:brightness-110 shadow-lg hover:shadow-primary/20 transition-all relative overflow-hidden"
 							href="#projects"
@@ -232,7 +232,7 @@
 						</a>
 					</div>
 
-					<div class="flex gap-6" id="social-links">
+					<div class="hero-socials flex items-center gap-3" id="social-links">
 						<a class="text-on-surface-variant hover:text-primary transition-all" href="https://github.com/MarkOtwane" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
 							<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 								<path
@@ -257,13 +257,6 @@
 					</div>
 				</div>
 
-				<div class="flex justify-center reveal delay-200">
-					<div class="hero-photo-frame relative w-64 sm:w-72 lg:w-80 rounded-3xl overflow-hidden glass-card p-2">
-						<div class="w-full rounded-2xl overflow-hidden bg-surface-container-low">
-							<img src="./mark.png" alt="Mark Otwane - Software Engineer" loading="eager" />
-						</div>
-					</div>
-				</div>
 			</div>
 		</header>
 
