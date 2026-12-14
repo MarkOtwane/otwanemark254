@@ -373,9 +373,13 @@ body {
 }
 
 #hero-name span {
-	background: linear-gradient(100deg, #c4b5fd 0%, #a78bfa 55%, #818cf8 100%);
+	background: linear-gradient(100deg, #6d28d9 0%, #7c3aed 55%, #4338ca 100%);
 	background-clip: text;
 	-webkit-text-fill-color: transparent;
+}
+
+html.dark #hero-name span {
+	background-image: linear-gradient(100deg, #c4b5fd 0%, #a78bfa 55%, #818cf8 100%);
 }
 
 #hero-subtitle,
@@ -473,14 +477,6 @@ body {
 	.hero-photo {
 		width: min(100%, 36rem);
 		max-height: min(80svh, 47rem);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.hero-section *,
-	.hero-section *::before,
-	.hero-section *::after {
-		scroll-behavior: auto;
 	}
 }
 
