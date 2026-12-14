@@ -415,6 +415,11 @@ html.dark #hero-name span {
 	height: 1.5rem;
 }
 
+#contact-email > div {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
 @media (max-width: 799px) {
 	.hero-copy {
 		text-align: center;
