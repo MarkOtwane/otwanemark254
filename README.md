@@ -8,6 +8,8 @@ A modern, responsive portfolio website showcasing my skills as a Software Engine
 - **Dark/Light Theme**: Toggle between themes with smooth transitions
 - **Modern Animations**: Smooth scroll reveals and micro-interactions
 - **Admin Dashboard**: Full CRUD interface to manage all portfolio content
+- **Admin Themes**: Persistent light and dark dashboard themes
+- **Website Content Editor**: Manage section headings, copy, links, images, and footer text
 - **Backend API**: Node.js + Express REST API with PostgreSQL database
 - **Dynamic Content**: Frontend fetches data from backend API
 - **Clean Code**: Well-structured HTML, CSS, and JavaScript
@@ -52,6 +54,8 @@ portfolio-website/
 │       ├── controllers/    # Route handlers
 │       │   ├── adminController.js
 │       │   ├── educationController.js
+│       │   ├── expertiseController.js
+│       │   ├── siteContentController.js
 │       │   ├── heroController.js
 │       │   ├── aboutController.js
 │       │   ├── skillController.js
@@ -64,6 +68,8 @@ portfolio-website/
 │       └── routes/         # API route definitions
 │           ├── adminRoutes.js
 │           ├── educationRoutes.js
+│           ├── expertiseRoutes.js
+│           ├── siteContentRoutes.js
 │           ├── heroRoutes.js
 │           ├── aboutRoutes.js
 │           ├── skillRoutes.js
@@ -149,7 +155,17 @@ npm run init-db
 
 This creates the database tables, including `education`, and creates the first admin only when `admins` is empty and both `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set. The password must be at least 12 characters and is stored as a bcrypt hash. No default administrator credentials are created. After bootstrap, remove `ADMIN_PASSWORD` from the runtime environment; existing accounts are not reset by rerunning initialization.
 
-### 7. Start the Backend Server
+### 7. Add starter portfolio content (optional)
+
+For a fresh database, you can populate it with the repository's example portfolio content:
+
+```bash
+node server/seed.js
+```
+
+This script **deletes and replaces existing portfolio content**, including expertise entries, so run it only once on a new database or after backing up data you intend to keep. Education records are managed separately in the dashboard.
+
+### 8. Start the Backend Server
 
 ```bash
 cd server
@@ -172,6 +188,7 @@ Open `http://localhost:8000/` for the portfolio and `http://localhost:8000/admin
 4. **Manage education:** In the authenticated dashboard, choose **Education** to view records, add a record, edit its details, or delete it. Institution and qualification are required; dates, field of study, and description are optional.
 5. **Manage degree certificates:** In the education form, either provide an HTTPS certificate URL or upload one PDF, JPEG, PNG, or WebP file (maximum 5 MB). Uploads are stored outside the public web root in `server/private_uploads/education/`; only authenticated admin requests can upload, replace, or delete them. The public portfolio exposes a **View Certificate** link that opens uploaded files inline in a new tab. Since a certificate made available to visitors can still be saved by browser or network tools, the link is view-oriented, not download-proof. Back up the private upload directory and keep it persistent when deploying.
 6. **Database setup:** `npm run init-db` creates the `education` table along with the existing portfolio tables. No separate migration command is required. The server must have write access to its private upload directory for file certificates.
+7. **Edit the rest of the portfolio:** Use **Hero**, **About**, **Skills**, **Projects**, **Expertise**, **Website Content**, **Testimonials**, **Contact**, and **Social Links** to update the existing sections. The theme button in the upper-right switches between light and dark mode and remembers the preference in that browser.
 
 On local pages at `localhost`, the frontend calls the API at `http://localhost:5000/api`. On other hosts it uses the same-origin `/api` path, so production hosting should reverse-proxy `/api` to the Express server. Production startup rejects the development JWT secret and requires a `JWT_SECRET` of at least 32 characters.
 
@@ -236,15 +253,19 @@ All write operations listed below require `Authorization: Bearer <JWT>` except t
 
 ### Dynamic Content
 
-Use the **Admin Dashboard** (`admin/index.html`) to manage:
+Portfolio content is stored in PostgreSQL and can be changed through the authenticated Admin Dashboard. Use **Website Content** for section headings and introductions, hero buttons and résumé link, profile image, quotes, contact form labels, and footer copy. Use the other dashboard sections for their structured records:
+
 - Hero section (greeting, name, title, subtitle, description, availability)
-- About section (title, description, quick facts)
+- About section (title, description, quick facts and statistics)
 - Skills (name, icon, sort order)
 - Projects (title, description, image, tags, live/demo links)
+- Expertise cards (title, description, icon, display order)
 - Education (institution, qualification, study details, dates, description, certificate)
 - Testimonials (quote, client name, company)
 - Contact information (email, phone, location)
 - Social media links (platform, URL, icon)
+
+The light/dark theme preference applies to the admin dashboard and is stored locally in the browser; it does not change the public site's theme.
 
 ## Browser Support
 
