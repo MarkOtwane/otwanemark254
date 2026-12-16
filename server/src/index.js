@@ -13,6 +13,10 @@ import contactRoutes from './routes/contactRoutes.js';
 import socialRoutes from './routes/socialRoutes.js';
 import educationRoutes from './routes/educationRoutes.js';
 
+if (ENV.NODE_ENV === 'production' && (ENV.JWT_SECRET === 'change-me-in-production' || ENV.JWT_SECRET.length < 32)) {
+  throw new Error('Production requires a JWT_SECRET of at least 32 characters.');
+}
+
 const app = express();
 
 app.use(cors());

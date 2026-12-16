@@ -1,12 +1,13 @@
 import { Router } from 'express';
 import * as aboutController from '../controllers/aboutController.js';
+import { authenticate } from '../middleware/auth.js';
 
 const router = Router();
 
 router.get('/', aboutController.getAbout);
-router.post('/', aboutController.updateAbout);
+router.post('/', authenticate, aboutController.updateAbout);
 router.get('/quick-facts', aboutController.getQuickFacts);
-router.post('/quick-facts', aboutController.upsertQuickFact);
-router.delete('/quick-facts/:id', aboutController.deleteQuickFact);
+router.post('/quick-facts', authenticate, aboutController.upsertQuickFact);
+router.delete('/quick-facts/:id', authenticate, aboutController.deleteQuickFact);
 
 export default router;

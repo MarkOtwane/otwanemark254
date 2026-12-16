@@ -362,6 +362,17 @@ function escapeAdminHTML(value) {
   })[character]);
 }
 
+function getEducationCertificateUrl(record) {
+  if (record.has_certificate) return `${API_BASE}/education/${encodeURIComponent(record.id)}/certificate`;
+  if (!record.certificate_url) return '';
+  try {
+    const url = new URL(record.certificate_url);
+    return url.protocol === 'https:' ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
 // Auth
 document.getElementById('login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -418,7 +429,7 @@ async function loadEducation() {
   try {
     const records = await apiCall('/education');
     list.innerHTML = records.map((record) => {
-      const certificateUrl = record.certificate_url || (record.has_certificate ? `${API_BASE}/education/${encodeURIComponent(record.id)}/certificate` : '');
+      const certificateUrl = getEducationCertificateUrl(record);
       return `
         <div class="list-row project-row">
           <div class="item-main">
@@ -605,7 +616,7 @@ async function loadSkills() {
     btn.onclick = async () => {
       const skill = skills.find(s => s.id == btn.dataset.id);
       openModal('Edit Skill', skill, async (data) => {
-        await apiCall(`/skills/${btn.dataset.id}`, { method: 'POST', body: JSON.stringify(data) });
+        await apiCall(`/skills/${btn.dataset.id}`, { method: 'PUT', body: JSON.stringify(data) });
         loadSkills();
       });
     };
@@ -649,7 +660,7 @@ async function loadProjects() {
       const projectData = { ...project, tags: (project.tags || []).map(t => t.name).join(', ') };
       openModal('Edit Project', projectData, async (data) => {
         data.tags = (data.tags || '').split(',').map(t => ({ name: t.trim(), color: '' })).filter(Boolean);
-        await apiCall(`/projects/${btn.dataset.id}`, { method: 'POST', body: JSON.stringify(data) });
+        await apiCall(`/projects/${btn.dataset.id}`, { method: 'PUT', body: JSON.stringify(data) });
         loadProjects();
       }, { tags: 'Comma separated tags' });
     };
@@ -689,7 +700,7 @@ async function loadTestimonials() {
     btn.onclick = async () => {
       const item = items.find(t => t.id == btn.dataset.id);
       openModal('Edit Testimonial', item, async (data) => {
-        await apiCall(`/testimonials/${btn.dataset.id}`, { method: 'POST', body: JSON.stringify(data) });
+        await apiCall(`/testimonials/${btn.dataset.id}`, { method: 'PUT', body: JSON.stringify(data) });
         loadTestimonials();
       });
     };
@@ -746,7 +757,7 @@ async function loadSocial() {
     btn.onclick = async () => {
       const item = items.find(s => s.id == btn.dataset.id);
       openModal('Edit Social Link', item, async (data) => {
-        await apiCall(`/social/${btn.dataset.id}`, { method: 'POST', body: JSON.stringify(data) });
+        await apiCall(`/social/${btn.dataset.id}`, { method: 'PUT', body: JSON.stringify(data) });
         loadSocial();
       });
     };
