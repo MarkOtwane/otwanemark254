@@ -3,6 +3,7 @@ dotenv.config();
 
 import { ENV } from '../src/config/env.js';
 import { query } from '../src/config/database.js';
+import { initializeSiteData } from '../src/config/initializeSiteData.js';
 
 async function init() {
   console.log('Initializing database...');
@@ -101,7 +102,22 @@ async function init() {
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
       updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
+    CREATE TABLE IF NOT EXISTS site_content (
+      id SMALLINT PRIMARY KEY CHECK (id = 1),
+      content JSONB NOT NULL,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+    CREATE TABLE IF NOT EXISTS expertise (
+      id SERIAL PRIMARY KEY,
+      title VARCHAR(255) NOT NULL,
+      description TEXT,
+      icon VARCHAR(100) DEFAULT 'star',
+      sort_order INTEGER DEFAULT 0,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
   `);
+
+  await initializeSiteData(query);
 
   if (Boolean(ENV.ADMIN_EMAIL) !== Boolean(ENV.ADMIN_PASSWORD)) {
     throw new Error('Set both ADMIN_EMAIL and ADMIN_PASSWORD to create the initial admin account.');

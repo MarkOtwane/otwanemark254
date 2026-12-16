@@ -12,6 +12,9 @@ import testimonialRoutes from './routes/testimonialRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import socialRoutes from './routes/socialRoutes.js';
 import educationRoutes from './routes/educationRoutes.js';
+import siteContentRoutes from './routes/siteContentRoutes.js';
+import expertiseRoutes from './routes/expertiseRoutes.js';
+import { initializeSiteData } from './config/initializeSiteData.js';
 
 if (ENV.NODE_ENV === 'production' && (ENV.JWT_SECRET === 'change-me-in-production' || ENV.JWT_SECRET.length < 32)) {
   throw new Error('Production requires a JWT_SECRET of at least 32 characters.');
@@ -31,6 +34,8 @@ app.use('/api/testimonials', testimonialRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/social', socialRoutes);
 app.use('/api/education', educationRoutes);
+app.use('/api/site-content', siteContentRoutes);
+app.use('/api/expertise', expertiseRoutes);
 
 // Admin routes
 app.use('/api/admin', adminRoutes);
@@ -152,8 +157,22 @@ app.post('/api/init-db', async (req, res) => {
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
+      CREATE TABLE IF NOT EXISTS site_content (
+        id SMALLINT PRIMARY KEY CHECK (id = 1),
+        content JSONB NOT NULL,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE TABLE IF NOT EXISTS expertise (
+        id SERIAL PRIMARY KEY,
+        title VARCHAR(255) NOT NULL,
+        description TEXT,
+        icon VARCHAR(100) DEFAULT 'star',
+        sort_order INTEGER DEFAULT 0,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
     `);
 
+    await initializeSiteData(query);
     res.json({ message: 'Database initialized successfully' });
   } catch (err) {
     console.error('Init DB error:', err);

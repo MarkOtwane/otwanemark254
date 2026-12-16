@@ -2,11 +2,13 @@ import dotenv from 'dotenv';
 dotenv.config({ quiet: true });
 
 import { query } from './src/config/database.js';
+import { initializeSiteData } from './src/config/initializeSiteData.js';
 
 async function seed() {
   console.log('Seeding database...');
 
-  await query(`DELETE FROM project_tags; DELETE FROM projects; DELETE FROM testimonials; DELETE FROM skills; DELETE FROM quick_facts; DELETE FROM about; DELETE FROM hero; DELETE FROM contact; DELETE FROM social_links;`);
+  await query(`DELETE FROM project_tags; DELETE FROM projects; DELETE FROM testimonials; DELETE FROM skills; DELETE FROM quick_facts; DELETE FROM about; DELETE FROM hero; DELETE FROM contact; DELETE FROM social_links; DELETE FROM expertise;`);
+  await initializeSiteData(query);
 
   await query(`INSERT INTO hero (greeting, name, title, subtitle, description, available, availability_text, tagline) VALUES ('Hi, I am', 'Mark Otwane', 'Software Engineer', 'Python Expert | React | Node JS | React Native', 'I create beautiful, functional and user-centered digital experiences that solve real-world problems.', true, 'AVAILABLE FOR OPPORTUNITIES', 'A man of Limitless Possibilities. #give_it_all')`);
 
