@@ -185,6 +185,8 @@ Open `http://localhost:8000/` for the portfolio and `http://localhost:8000/admin
 | GET | `/api/skills` | Get all skills |
 | GET | `/api/projects` | Get all projects |
 | GET | `/api/projects/:id` | Get single project |
+| GET | `/api/education` | Get education records |
+| GET | `/api/education/:id/certificate` | View an uploaded certificate inline |
 | GET | `/api/testimonials` | Get all testimonials |
 | GET | `/api/contact` | Get contact information |
 | GET | `/api/social` | Get social media links |
@@ -196,7 +198,10 @@ Open `http://localhost:8000/` for the portfolio and `http://localhost:8000/admin
 |--------|----------|-------------|
 | POST | `/api/admin/login` | Admin login |
 | POST | `/api/admin/verify` | Verify JWT token |
-| POST | `/api/admin/change-password` | Change admin password |
+| POST | `/api/admin/change-password` | Change admin password (JWT required) |
+| POST | `/api/education` | Create an education record (JWT required) |
+| PUT | `/api/education/:id` | Update an education record (JWT required) |
+| DELETE | `/api/education/:id` | Delete an education record and its uploaded certificate (JWT required) |
 | POST | `/api/hero` | Update hero section |
 | DELETE | `/api/hero` | Delete hero data |
 | POST | `/api/about` | Update about section |
@@ -232,6 +237,7 @@ Use the **Admin Dashboard** (`admin/index.html`) to manage:
 - About section (title, description, quick facts)
 - Skills (name, icon, sort order)
 - Projects (title, description, image, tags, live/demo links)
+- Education (institution, qualification, study details, dates, description, certificate)
 - Testimonials (quote, client name, company)
 - Contact information (email, phone, location)
 - Social media links (platform, URL, icon)
@@ -257,7 +263,8 @@ Use the **Admin Dashboard** (`admin/index.html`) to manage:
 
 - Ensure backend server is running
 - Check database was initialized: `npm run init-db`
-- Verify default admin was seeded: `npm run seed`
+- Ensure the admin account exists; bootstrap the first account with `ADMIN_EMAIL` and `ADMIN_PASSWORD` before running `npm run init-db`.
+- For an existing installation created with the former default password, change it immediately in **Admin Dashboard → Settings**.
 - Check browser console for CORS errors
 
 ### Frontend not loading dynamic content

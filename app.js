@@ -29,6 +29,17 @@ function formatEducationDate(date) {
   return Number.isNaN(parsed.getTime()) ? '' : new Intl.DateTimeFormat(undefined, { month: 'short', year: 'numeric' }).format(parsed);
 }
 
+function getEducationCertificateUrl(record) {
+  if (record.has_certificate) return `${API_BASE}/education/${encodeURIComponent(record.id)}/certificate`;
+  if (!record.certificate_url) return '';
+  try {
+    const url = new URL(record.certificate_url);
+    return url.protocol === 'https:' ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
 async function loadEducation() {
   const list = document.getElementById('education-list');
   if (!list) return;
@@ -45,7 +56,7 @@ async function loadEducation() {
       const start = formatEducationDate(record.start_date);
       const end = formatEducationDate(record.end_date);
       const dateRange = start && end ? `${start} – ${end}` : start ? `${start} – Present` : end || 'Dates not provided';
-      const certificateUrl = record.certificate_url || (record.has_certificate ? `${API_BASE}/education/${encodeURIComponent(record.id)}/certificate` : '');
+      const certificateUrl = getEducationCertificateUrl(record);
       const certificateLink = certificateUrl
         ? `<a class="inline-flex items-center gap-2 text-primary font-semibold hover:underline mt-5" href="${escapeHTML(certificateUrl)}" target="_blank" rel="noopener noreferrer">View Certificate <span class="material-symbols-outlined text-lg">open_in_new</span></a>`
         : '';

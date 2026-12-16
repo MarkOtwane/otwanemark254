@@ -96,8 +96,8 @@ const storeUpload = async (file) => {
   const destination = path.join(uploadDirectory, filename);
   await mkdir(uploadDirectory, { recursive: true, mode: 0o700 });
   await chmod(uploadDirectory, 0o700);
+  await chmod(file.path, 0o600);
   await rename(file.path, destination);
-  await chmod(destination, 0o600);
   return { filename, mimeType: verified.mimeType };
 };
 

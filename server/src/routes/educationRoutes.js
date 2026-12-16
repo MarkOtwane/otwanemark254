@@ -34,7 +34,7 @@ const upload = multer({
   fileFilter: (req, file, callback) => {
     const extension = path.extname(file.originalname).toLowerCase();
     if (allowedTypes.get(extension) !== file.mimetype) {
-      return callback(new Error('Upload a PDF, JPEG, PNG, or WebP certificate (maximum 5 MB).'));
+      return callback(Object.assign(new Error('Upload a PDF, JPEG, PNG, or WebP certificate (maximum 5 MB).'), { code: 'UNSUPPORTED_FILE_TYPE' }));
     }
     callback(null, true);
   },
@@ -49,7 +49,9 @@ const receiveCertificate = (req, res, next) => {
     if (error instanceof multer.MulterError) {
       return res.status(400).json({ error: 'Only one certificate file can be uploaded.' });
     }
-    return res.status(400).json({ error: error.message });
+    if (error.code === 'UNSUPPORTED_FILE_TYPE') return res.status(400).json({ error: error.message });
+    console.error('Certificate upload failed:', error);
+    return res.status(500).json({ error: 'Unable to receive certificate upload.' });
   });
 };
 
