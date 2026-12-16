@@ -87,17 +87,48 @@ async function init() {
       icon VARCHAR(255),
       sort_order INTEGER DEFAULT 0
     );
+    CREATE TABLE IF NOT EXISTS education (
+      id SERIAL PRIMARY KEY,
+      institution_name VARCHAR(255) NOT NULL,
+      qualification VARCHAR(255) NOT NULL,
+      field_of_study VARCHAR(255),
+      start_date DATE,
+      end_date DATE,
+      description TEXT,
+      certificate_url VARCHAR(2048),
+      certificate_filename VARCHAR(255),
+      certificate_mime_type VARCHAR(100),
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
   `);
 
-  const bcrypt = await import('bcryptjs');
-  const hash = await bcrypt.default.hash('admin123', 10);
-  await query(
-    'INSERT INTO admins (email, password_hash, name) VALUES ($1, $2, $3) ON CONFLICT (email) DO NOTHING',
-    ['admin@portfolio.com', hash, 'Admin']
-  );
+  if (Boolean(ENV.ADMIN_EMAIL) !== Boolean(ENV.ADMIN_PASSWORD)) {
+    throw new Error('Set both ADMIN_EMAIL and ADMIN_PASSWORD to create the initial admin account.');
+  }
+
+  if (ENV.ADMIN_EMAIL) {
+    if (ENV.ADMIN_PASSWORD.length < 12) {
+      throw new Error('ADMIN_PASSWORD must be at least 12 characters long.');
+    }
+
+    const admins = await query('SELECT COUNT(*)::int AS count FROM admins');
+    if (admins.rows[0].count === 0) {
+      const bcrypt = await import('bcryptjs');
+      const hash = await bcrypt.default.hash(ENV.ADMIN_PASSWORD, 12);
+      await query(
+        'INSERT INTO admins (email, password_hash, name) VALUES ($1, $2, $3)',
+        [ENV.ADMIN_EMAIL, hash, 'Admin']
+      );
+      console.log(`Created initial admin account for ${ENV.ADMIN_EMAIL}.`);
+    } else {
+      console.log('Admin account already exists; no initial account was created.');
+    }
+  } else {
+    console.log('No initial admin created. Set ADMIN_EMAIL and ADMIN_PASSWORD to bootstrap one.');
+  }
 
   console.log('Database initialized successfully!');
-  console.log('Default admin: admin@portfolio.com / admin123');
   process.exit(0);
 }
 

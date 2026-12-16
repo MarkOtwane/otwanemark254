@@ -7,4 +7,6 @@ export const ENV = {
   JWT_SECRET: process.env.JWT_SECRET || 'change-me-in-production',
   JWT_EXPIRES: process.env.JWT_EXPIRES || '7d',
   NODE_ENV: process.env.NODE_ENV || 'development',
+  ADMIN_EMAIL: process.env.ADMIN_EMAIL || '',
+  ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || '',
 };

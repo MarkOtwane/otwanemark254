@@ -11,6 +11,7 @@ import projectRoutes from './routes/projectRoutes.js';
 import testimonialRoutes from './routes/testimonialRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import socialRoutes from './routes/socialRoutes.js';
+import educationRoutes from './routes/educationRoutes.js';
 
 const app = express();
 
@@ -25,6 +26,7 @@ app.use('/api/projects', projectRoutes);
 app.use('/api/testimonials', testimonialRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/social', socialRoutes);
+app.use('/api/education', educationRoutes);
 
 // Admin routes
 app.use('/api/admin', adminRoutes);
@@ -132,15 +134,21 @@ app.post('/api/init-db', async (req, res) => {
         icon VARCHAR(255),
         sort_order INTEGER DEFAULT 0
       );
+      CREATE TABLE IF NOT EXISTS education (
+        id SERIAL PRIMARY KEY,
+        institution_name VARCHAR(255) NOT NULL,
+        qualification VARCHAR(255) NOT NULL,
+        field_of_study VARCHAR(255),
+        start_date DATE,
+        end_date DATE,
+        description TEXT,
+        certificate_url VARCHAR(2048),
+        certificate_filename VARCHAR(255),
+        certificate_mime_type VARCHAR(100),
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
     `);
-
-    // Create default admin if none exists
-    const bcrypt = await import('bcryptjs');
-    const hash = await bcrypt.default.hash('admin123', 10);
-    await query(
-      'INSERT INTO admins (email, password_hash, name) VALUES ($1, $2, $3) ON CONFLICT (email) DO NOTHING',
-      ['admin@portfolio.com', hash, 'Admin']
-    );
 
     res.json({ message: 'Database initialized successfully' });
   } catch (err) {
