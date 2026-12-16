@@ -1,7 +1,7 @@
 import { query } from '../config/database.js';
 
 export const getHero = async (req, res) => {
-  const result = await query('SELECT * FROM hero LIMIT 1');
+  const result = await query('SELECT * FROM hero ORDER BY id LIMIT 1');
   if (!result.rows[0]) {
     return res.json({
       greeting: 'Hi, I am',
@@ -19,22 +19,20 @@ export const getHero = async (req, res) => {
 
 export const updateHero = async (req, res) => {
   const data = req.body;
-  const result = await query(
-    `INSERT INTO hero (greeting, name, title, subtitle, description, available, availability_text, tagline)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-     ON CONFLICT (id) DO UPDATE SET
-       greeting = EXCLUDED.greeting,
-       name = EXCLUDED.name,
-       title = EXCLUDED.title,
-       subtitle = EXCLUDED.subtitle,
-       description = EXCLUDED.description,
-       available = EXCLUDED.available,
-       availability_text = EXCLUDED.availability_text,
-       tagline = EXCLUDED.tagline,
-       updated_at = CURRENT_TIMESTAMP
-     RETURNING *`,
-    [data.greeting, data.name, data.title, data.subtitle, data.description, data.available, data.availability_text, data.tagline]
-  );
+  const values = [data.greeting, data.name, data.title, data.subtitle, data.description, data.available, data.availability_text, data.tagline];
+  const existing = await query('SELECT id FROM hero ORDER BY id LIMIT 1');
+  const result = existing.rows[0]
+    ? await query(
+      `UPDATE hero SET greeting = $1, name = $2, title = $3, subtitle = $4, description = $5,
+       available = $6, availability_text = $7, tagline = $8, updated_at = CURRENT_TIMESTAMP
+       WHERE id = $9 RETURNING *`,
+      [...values, existing.rows[0].id]
+    )
+    : await query(
+      `INSERT INTO hero (greeting, name, title, subtitle, description, available, availability_text, tagline)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *`,
+      values
+    );
   res.json(result.rows[0]);
 };
 

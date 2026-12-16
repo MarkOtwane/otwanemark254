@@ -6,6 +6,11 @@
   <title>Admin Dashboard - Mark Otwane Portfolio</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('admin-theme') === 'dark' ? 'dark' : 'light';
+    } catch {}
+  </script>
   <style>
     :root {
       --bg: #f7f7fb;
@@ -17,6 +22,16 @@
       --outline: #d8d8e3;
       --error: #dc2626;
       font-family: 'Inter', sans-serif;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1326;
+      --surface: #131b2e;
+      --on-surface: #e2e8f0;
+      --on-surface-variant: #aab4c5;
+      --primary: #a5b4fc;
+      --primary-container: #29324d;
+      --outline: #384256;
+      --error: #fca5a5;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--bg); color: var(--on-surface); min-height: 100vh; }
@@ -48,6 +63,14 @@
     .btn-danger { background: #fef2f2; color: var(--error); }
     .btn-sm { padding: 0.5rem 1rem; font-size: 0.875rem; }
     .btn-full { width: 100%; justify-content: center; }
+    #admin-theme-toggle {
+      position: fixed; top: 1rem; right: 1rem; z-index: 250;
+      width: 2.75rem; height: 2.75rem; border: 1px solid var(--outline); border-radius: 9999px;
+      background: var(--surface); color: var(--on-surface); display: grid; place-items: center; cursor: pointer;
+    }
+    #admin-theme-toggle:hover { color: var(--primary); }
+    :root[data-theme="dark"] .btn-danger { background: #3a1c24; color: #fecaca; }
+    :root[data-theme="dark"] .toast.success { background: #15803d; }
     
     .btn-full { width: 100%; justify-content: center; }
     .text-muted { color: var(--on-surface-variant); }
@@ -137,6 +160,11 @@
     
     .empty-state { text-align: center; padding: 3rem; color: var(--on-surface-variant); }
     .empty-state .material-symbols-outlined { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+    .content-group { border: 1px solid var(--outline); border-radius: 0.75rem; padding: 1rem; margin-bottom: 1rem; }
+    .content-group summary { font-weight: 600; cursor: pointer; margin-bottom: 1rem; }
+    .content-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+    .content-grid .form-group.full-width { grid-column: 1 / -1; }
+    @media (max-width: 560px) { .content-grid { grid-template-columns: 1fr; } }
     
     @media (max-width: 768px) {
       .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
@@ -146,6 +174,9 @@
   </style>
 </head>
 <body>
+<button type="button" id="admin-theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
+  <span class="material-symbols-outlined" id="admin-theme-icon">dark_mode</span>
+</button>
 
 <!-- Login Page -->
 <div id="login-page">
@@ -176,6 +207,8 @@
     <div class="nav-item" data-section="skills"><span class="material-symbols-outlined">widgets</span> Skills</div>
     <div class="nav-item" data-section="projects"><span class="material-symbols-outlined">folder</span> Projects</div>
     <div class="nav-item" data-section="education"><span class="material-symbols-outlined">school</span> Education</div>
+    <div class="nav-item" data-section="expertise"><span class="material-symbols-outlined">workspace_premium</span> Expertise</div>
+    <div class="nav-item" data-section="website-content"><span class="material-symbols-outlined">edit_note</span> Website Content</div>
     <div class="nav-item" data-section="testimonials"><span class="material-symbols-outlined">format_quote</span> Testimonials</div>
     <div class="nav-item" data-section="contact"><span class="material-symbols-outlined">mail</span> Contact</div>
     <div class="nav-item" data-section="social"><span class="material-symbols-outlined">share</span> Social Links</div>
@@ -230,6 +263,22 @@
         <div id="education-list"></div>
         <button type="button" class="btn btn-secondary btn-sm mt-1" id="add-education-btn">+ Add Education</button>
       </div>
+    </div>
+
+    <div id="section-expertise" class="section hidden">
+      <div class="header"><h1>Core Expertise</h1></div>
+      <div class="card">
+        <div id="expertise-list"></div>
+        <button type="button" class="btn btn-secondary btn-sm mt-1" id="add-expertise-btn">+ Add Expertise</button>
+      </div>
+    </div>
+
+    <div id="section-website-content" class="section hidden">
+      <div class="header"><h1>Website Content</h1></div>
+      <div class="card">
+        <p class="text-muted">Edit the copy, labels, links, and images used across the public portfolio. Structured lists such as projects, skills, education, and testimonials are managed in their own sections.</p>
+      </div>
+      <div class="card"><form id="website-content-form"></form></div>
     </div>
 
     <div id="section-testimonials" class="section hidden">
@@ -299,6 +348,25 @@ const API_BASE = ['localhost', '127.0.0.1', '::1'].includes(window.location.host
 let token = localStorage.getItem('admin_token');
 let currentSection = null;
 let editingId = null;
+
+function updateAdminTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const nextTheme = theme === 'dark' ? 'light' : 'dark';
+  document.getElementById('admin-theme-toggle').setAttribute('aria-label', `Switch to ${nextTheme} theme`);
+  document.getElementById('admin-theme-toggle').title = `Switch to ${nextTheme} theme`;
+  document.getElementById('admin-theme-icon').textContent = nextTheme === 'dark' ? 'dark_mode' : 'light_mode';
+}
+
+updateAdminTheme(document.documentElement.dataset.theme || 'light');
+document.getElementById('admin-theme-toggle').addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  updateAdminTheme(theme);
+  try {
+    localStorage.setItem('admin-theme', theme);
+  } catch (error) {
+    showToast('Theme changed for this session, but could not be saved.', 'error');
+  }
+});
 
 function showToast(message, type = 'success') {
   const toast = document.getElementById('toast');
@@ -417,6 +485,8 @@ function loadSection(section) {
   else if (section === 'skills') loadSkills();
   else if (section === 'projects') loadProjects();
   else if (section === 'education') loadEducation();
+  else if (section === 'expertise') loadExpertise();
+  else if (section === 'website-content') loadWebsiteContent();
   else if (section === 'testimonials') loadTestimonials();
   else if (section === 'contact') loadContact();
   else if (section === 'social') loadSocial();
@@ -505,6 +575,167 @@ function openEducationModal(record = {}) {
       showToast(error.message, 'error');
     }
   };
+}
+
+// Expertise
+async function loadExpertise() {
+  const list = document.getElementById('expertise-list');
+  list.innerHTML = '<div class="empty-state"><p>Loading expertise…</p></div>';
+  try {
+    const items = await apiCall('/expertise');
+    list.innerHTML = items.map((item) => `
+      <div class="list-row project-row">
+        <div class="item-main">
+          <strong>${escapeAdminHTML(item.title)}</strong>
+          <p class="item-desc">${escapeAdminHTML(item.description)}</p>
+          <span class="tag">${escapeAdminHTML(item.icon)}</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-sm btn-secondary edit-expertise" data-id="${item.id}">Edit</button>
+          <button type="button" class="btn btn-sm btn-danger delete-expertise" data-id="${item.id}">Delete</button>
+        </div>
+      </div>`).join('') || '<div class="empty-state"><div class="material-symbols-outlined">workspace_premium</div><p>No expertise items yet</p></div>';
+
+    document.querySelectorAll('.edit-expertise').forEach((button) => {
+      button.onclick = () => openExpertiseModal(items.find((item) => String(item.id) === button.dataset.id));
+    });
+    document.querySelectorAll('.delete-expertise').forEach((button) => {
+      button.onclick = async () => {
+        if (!confirm('Delete this expertise item?')) return;
+        try {
+          await apiCall(`/expertise/${button.dataset.id}`, { method: 'DELETE' });
+          await loadExpertise();
+          showToast('Expertise item deleted');
+        } catch (error) {
+          showToast(error.message, 'error');
+        }
+      };
+    });
+  } catch (error) {
+    list.innerHTML = `<div class="empty-state"><p>Expertise could not be loaded: ${escapeAdminHTML(error.message)}</p></div>`;
+    showToast(error.message, 'error');
+  }
+  document.getElementById('add-expertise-btn').onclick = () => openExpertiseModal();
+}
+
+function openExpertiseModal(item = {}) {
+  const form = document.getElementById('modal-form');
+  document.getElementById('modal-title').textContent = item.id ? 'Edit Expertise' : 'Add Expertise';
+  form.innerHTML = `
+    <div class="form-group"><label for="expertise-title">Title *</label><input id="expertise-title" name="title" maxlength="255" required value="${escapeAdminHTML(item.title)}"></div>
+    <div class="form-group"><label for="expertise-description">Description</label><textarea id="expertise-description" name="description" rows="4" maxlength="2000">${escapeAdminHTML(item.description)}</textarea></div>
+    <div class="form-group"><label for="expertise-icon">Icon name</label><input id="expertise-icon" name="icon" maxlength="100" value="${escapeAdminHTML(item.icon || 'star')}"></div>
+    <div class="form-group"><label for="expertise-order">Display order</label><input id="expertise-order" name="sort_order" type="number" value="${escapeAdminHTML(item.sort_order ?? 0)}"></div>
+  `;
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    document.getElementById('modal-save').click();
+  };
+  document.getElementById('modal').classList.remove('hidden');
+  document.getElementById('modal-save').onclick = async () => {
+    if (!form.reportValidity()) return;
+    const data = Object.fromEntries(new FormData(form).entries());
+    try {
+      await apiCall(item.id ? `/expertise/${item.id}` : '/expertise', {
+        method: item.id ? 'PUT' : 'POST',
+        body: JSON.stringify(data),
+      });
+      closeModal();
+      await loadExpertise();
+      showToast(item.id ? 'Expertise item updated' : 'Expertise item added');
+    } catch (error) {
+      showToast(error.message, 'error');
+    }
+  };
+}
+
+// Website copy and presentation settings
+async function loadWebsiteContent() {
+  const form = document.getElementById('website-content-form');
+  form.innerHTML = '<p class="text-muted">Loading website content…</p>';
+  try {
+    const content = await apiCall('/site-content');
+    const input = (label, key, fullWidth = false) => `
+      <div class="form-group ${fullWidth ? 'full-width' : ''}">
+        <label for="content-${key}">${label}</label>
+        <input id="content-${key}" name="${key}" value="${escapeAdminHTML(content[key])}">
+      </div>`;
+    const textarea = (label, key) => `
+      <div class="form-group full-width">
+        <label for="content-${key}">${label}</label>
+        <textarea id="content-${key}" name="${key}" rows="4" maxlength="5000">${escapeAdminHTML(content[key])}</textarea>
+      </div>`;
+    form.innerHTML = `
+      <details class="content-group" open>
+        <summary>Hero buttons, image, and resume</summary>
+        <div class="content-grid">
+          ${input('Profile image URL or local path', 'profile_image_url')}
+          ${input('Resume URL', 'resume_url')}
+          ${input('Primary button label', 'hero_primary_label')}
+          ${input('Primary button destination', 'hero_primary_url')}
+          ${input('Secondary button label', 'hero_secondary_label')}
+          ${input('Secondary button destination', 'hero_secondary_url')}
+          ${input('Resume button label', 'hero_resume_label')}
+        </div>
+      </details>
+      <details class="content-group" open>
+        <summary>About and philosophy</summary>
+        <div class="content-grid">
+          ${textarea('Additional About paragraph', 'about_secondary_description')}
+          ${input('Projects statistic', 'about_projects_stat')}
+          ${input('Experience statistic', 'about_experience_stat')}
+          ${input('Philosophy heading', 'philosophy_heading')}
+          ${textarea('First philosophy paragraph', 'philosophy_paragraph_one')}
+          ${textarea('Second philosophy paragraph', 'philosophy_paragraph_two')}
+          ${textarea('Inspirational quotes (one per line)', 'quote_items')}
+        </div>
+      </details>
+      <details class="content-group" open>
+        <summary>Section headings and introductions</summary>
+        <div class="content-grid">
+          ${input('Skills heading', 'skills_heading')}
+          ${textarea('Skills introduction', 'skills_description')}
+          ${input('Expertise heading', 'expertise_heading')}
+          ${textarea('Expertise introduction', 'expertise_description')}
+          ${input('Education heading', 'education_heading')}
+          ${textarea('Education introduction', 'education_description')}
+          ${input('Projects heading', 'projects_heading')}
+          ${textarea('Projects introduction', 'projects_description')}
+          ${input('Projects link label', 'projects_all_label')}
+          ${input('Projects link URL', 'projects_all_url')}
+          ${input('Testimonials heading', 'testimonials_heading')}
+          ${textarea('Testimonials introduction', 'testimonials_description')}
+        </div>
+      </details>
+      <details class="content-group" open>
+        <summary>Contact and footer</summary>
+        <div class="content-grid">
+          ${input('Contact heading', 'contact_heading')}
+          ${textarea('Contact introduction', 'contact_description')}
+          ${input('Contact form endpoint (HTTPS)', 'contact_form_url')}
+          ${textarea('Footer tagline', 'footer_tagline')}
+          ${input('Footer credit label', 'footer_credit_label')}
+          ${input('Footer credit URL', 'footer_credit_url')}
+        </div>
+      </details>
+      <button type="submit" class="btn btn-primary">Save Website Content</button>
+    `;
+    form.querySelector('[name="quote_items"]').value = (content.quote_items || []).join('\n');
+    form.onsubmit = async (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.quote_items = data.quote_items.split(/\r?\n/).map((quote) => quote.trim()).filter(Boolean);
+      try {
+        await apiCall('/site-content', { method: 'PUT', body: JSON.stringify(data) });
+        showToast('Website content saved');
+      } catch (error) {
+        showToast(error.message, 'error');
+      }
+    };
+  } catch (error) {
+    form.innerHTML = `<p class="text-muted">Website content could not be loaded: ${escapeAdminHTML(error.message)}</p>`;
+    showToast(error.message, 'error');
+  }
 }
 
 // Hero
