@@ -51,6 +51,7 @@ portfolio-website/
 │       │   └── database.js # PostgreSQL connection pool
 │       ├── controllers/    # Route handlers
 │       │   ├── adminController.js
+│       │   ├── educationController.js
 │       │   ├── heroController.js
 │       │   ├── aboutController.js
 │       │   ├── skillController.js
@@ -62,6 +63,7 @@ portfolio-website/
 │       │   └── auth.js     # JWT authentication middleware
 │       └── routes/         # API route definitions
 │           ├── adminRoutes.js
+│           ├── educationRoutes.js
 │           ├── heroRoutes.js
 │           ├── aboutRoutes.js
 │           ├── skillRoutes.js
@@ -101,19 +103,18 @@ cd ..
 
 ### 3. Configure Environment
 
-```bash
-cd server
-cp .env .env.local  # if .env doesn't exist
-```
-
-Edit `server/.env` with your database credentials:
+Create `server/.env` (this file is git-ignored) and configure the database, a strong JWT signing secret, and the initial administrator credentials:
 
 ```env
 PORT=5000
 DATABASE_URL=postgres://your_user:your_password@localhost:5432/portfolio
-JWT_SECRET=your-super-secret-jwt-key-here
+JWT_SECRET=replace-with-a-long-random-secret
 NODE_ENV=development
+ADMIN_EMAIL=you@example.com
+ADMIN_PASSWORD=replace-with-a-unique-password-of-at-least-12-characters
 ```
+
+Use your deployment's secret manager instead of a committed file in production. Do not commit real passwords or secrets.
 
 ### 4. Start PostgreSQL
 
@@ -143,46 +144,34 @@ psql -c "CREATE DATABASE portfolio;"
 ### 6. Initialize Database Schema
 
 ```bash
-cd server
 npm run init-db
 ```
 
-This creates all required tables: `admins`, `hero`, `about`, `quick_facts`, `skills`, `projects`, `project_tags`, `testimonials`, `contact`, `social_links`.
+This creates the database tables, including `education`, and creates the first admin only when `admins` is empty and both `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set. The password must be at least 12 characters and is stored as a bcrypt hash. No default administrator credentials are created. After bootstrap, remove `ADMIN_PASSWORD` from the runtime environment; existing accounts are not reset by rerunning initialization.
 
-### 7. Seed Database with Initial Data
-
-```bash
-npm run seed
-```
-
-This populates the database with default skills, projects, testimonials, and contact info.
-
-### 8. Start the Backend Server
+### 7. Start the Backend Server
 
 ```bash
 cd server
 npm run dev
 ```
 
-The API will run on `http://localhost:5000`
-
-### 9. View the Frontend
-
-Open `index.html` in your browser, or serve via local server:
+The API will run on `http://localhost:5000`. Run the following frontend command from the repository root in another terminal:
 
 ```bash
-# From the root directory
 python -m http.server 8000
-# Then open http://localhost:8000
 ```
 
-### 10. Access Admin Dashboard
+Open `http://localhost:8000/` for the portfolio and `http://localhost:8000/admin/index.html` for the dashboard.
 
-Open `admin/index.html` in your browser.
+### Admin Dashboard Access
 
-**Default admin credentials:**
-- Email: `admin@portfolio.com`
-- Password: `admin123`
+1. **Dashboard URL:** The dashboard file is `admin/index.html`. For the local static server above, open `http://localhost:8000/admin/index.html`; on a static host serving this repository root, use `/admin/` or `/admin/index.html`.
+2. **Log in:** Start the backend, then sign in with the administrator email and password associated with a row in the `admins` database table. There are no default credentials.
+3. **Create the initial admin securely:** Before the first database initialization, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `server/.env` or your hosting provider's secret manager. Use a unique password of at least 12 characters. Run `npm run init-db` from the repository root. This bootstraps an account only if the `admins` table is empty; it does not reset or create additional accounts on subsequent runs. Remove the bootstrap password from the server environment afterward. Set a strong `JWT_SECRET` in the same environment.
+4. **Manage education:** In the authenticated dashboard, choose **Education** to view records, add a record, edit its details, or delete it. Institution and qualification are required; dates, field of study, and description are optional.
+5. **Manage degree certificates:** In the education form, either provide an HTTPS certificate URL or upload one PDF, JPEG, PNG, or WebP file (maximum 5 MB). Uploads are stored outside the public web root in `server/private_uploads/education/`; only authenticated admin requests can upload, replace, or delete them. The public portfolio exposes a **View Certificate** link that opens uploaded files inline in a new tab. Since a certificate made available to visitors can still be saved by browser or network tools, the link is view-oriented, not download-proof. Back up the private upload directory and keep it persistent when deploying.
+6. **Database setup:** `npm run init-db` creates the `education` table along with the existing portfolio tables. No separate migration command is required. The server must have write access to its private upload directory for file certificates.
 
 ## API Endpoints
 

@@ -155,7 +155,7 @@
     <form id="login-form">
       <div class="form-group">
         <label>Email</label>
-        <input type="email" id="login-email" required placeholder="admin@portfolio.com">
+        <input type="email" id="login-email" required placeholder="Admin email">
       </div>
       <div class="form-group">
         <label>Password</label>
@@ -175,6 +175,7 @@
     <div class="nav-item" data-section="about"><span class="material-symbols-outlined">info</span> About</div>
     <div class="nav-item" data-section="skills"><span class="material-symbols-outlined">widgets</span> Skills</div>
     <div class="nav-item" data-section="projects"><span class="material-symbols-outlined">folder</span> Projects</div>
+    <div class="nav-item" data-section="education"><span class="material-symbols-outlined">school</span> Education</div>
     <div class="nav-item" data-section="testimonials"><span class="material-symbols-outlined">format_quote</span> Testimonials</div>
     <div class="nav-item" data-section="contact"><span class="material-symbols-outlined">mail</span> Contact</div>
     <div class="nav-item" data-section="social"><span class="material-symbols-outlined">share</span> Social Links</div>
@@ -220,6 +221,14 @@
       <div class="card">
         <div id="projects-list"></div>
         <button type="button" class="btn btn-secondary btn-sm mt-1" id="add-project-btn">+ Add Project</button>
+      </div>
+    </div>
+
+    <div id="section-education" class="section hidden">
+      <div class="header"><h1>Education</h1></div>
+      <div class="card">
+        <div id="education-list"></div>
+        <button type="button" class="btn btn-secondary btn-sm mt-1" id="add-education-btn">+ Add Education</button>
       </div>
     </div>
 
@@ -328,6 +337,29 @@ async function apiCallForm(endpoint, formData) {
   return res.json();
 }
 
+async function apiCallUpload(endpoint, method, formData) {
+  const res = await fetch(`${API_BASE}${endpoint}`, {
+    method,
+    headers: { Authorization: `Bearer ${token}` },
+    body: formData,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: 'Request failed' }));
+    throw new Error(err.error || 'Request failed');
+  }
+  return res.json();
+}
+
+function escapeAdminHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[character]);
+}
+
 // Auth
 document.getElementById('login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -371,9 +403,91 @@ function loadSection(section) {
   else if (section === 'about') loadAbout();
   else if (section === 'skills') loadSkills();
   else if (section === 'projects') loadProjects();
+  else if (section === 'education') loadEducation();
   else if (section === 'testimonials') loadTestimonials();
   else if (section === 'contact') loadContact();
   else if (section === 'social') loadSocial();
+}
+
+// Education
+async function loadEducation() {
+  const list = document.getElementById('education-list');
+  list.innerHTML = '<div class="empty-state"><p>Loading education records…</p></div>';
+  try {
+    const records = await apiCall('/education');
+    list.innerHTML = records.map((record) => {
+      const certificateUrl = record.certificate_url || (record.has_certificate ? `${API_BASE}/education/${encodeURIComponent(record.id)}/certificate` : '');
+      return `
+        <div class="list-row project-row">
+          <div class="item-main">
+            <strong>${escapeAdminHTML(record.qualification)}</strong>
+            <p class="item-desc">${escapeAdminHTML(record.institution_name)}${record.field_of_study ? ` · ${escapeAdminHTML(record.field_of_study)}` : ''}</p>
+            <p class="item-desc">${escapeAdminHTML(record.start_date?.slice(0, 10) || 'Start date not set')} – ${escapeAdminHTML(record.end_date?.slice(0, 10) || 'Present')}</p>
+            ${record.description ? `<p class="item-desc">${escapeAdminHTML(record.description)}</p>` : ''}
+            ${certificateUrl ? `<a href="${escapeAdminHTML(certificateUrl)}" target="_blank" rel="noopener noreferrer">View current certificate</a>` : '<span class="item-desc">No certificate attached</span>'}
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-sm btn-secondary edit-education" data-id="${record.id}">Edit</button>
+            <button type="button" class="btn btn-sm btn-danger delete-education" data-id="${record.id}">Delete</button>
+          </div>
+        </div>`;
+    }).join('') || '<div class="empty-state"><div class="material-symbols-outlined">school</div><p>No education records yet</p></div>';
+
+    document.querySelectorAll('.delete-education').forEach((button) => {
+      button.onclick = async () => {
+        if (!confirm('Delete this education record and its certificate?')) return;
+        try {
+          await apiCall(`/education/${button.dataset.id}`, { method: 'DELETE' });
+          await loadEducation();
+          showToast('Education record deleted');
+        } catch (error) {
+          showToast(error.message, 'error');
+        }
+      };
+    });
+
+    document.querySelectorAll('.edit-education').forEach((button) => {
+      button.onclick = () => openEducationModal(records.find((record) => String(record.id) === button.dataset.id));
+    });
+  } catch (error) {
+    list.innerHTML = `<div class="empty-state"><p>Education records could not be loaded: ${escapeAdminHTML(error.message)}</p></div>`;
+    showToast(error.message, 'error');
+  }
+
+  document.getElementById('add-education-btn').onclick = () => openEducationModal();
+}
+
+function openEducationModal(record = {}) {
+  const modal = document.getElementById('modal');
+  const form = document.getElementById('modal-form');
+  const hasCertificate = Boolean(record.has_certificate || record.certificate_url);
+  const dateValue = (value) => escapeAdminHTML(value ? String(value).slice(0, 10) : '');
+  document.getElementById('modal-title').textContent = record.id ? 'Edit Education' : 'Add Education';
+  form.innerHTML = `
+    <div class="form-group"><label for="education-institution">Institution Name *</label><input id="education-institution" name="institution_name" maxlength="255" required value="${escapeAdminHTML(record.institution_name)}"></div>
+    <div class="form-group"><label for="education-qualification">Degree / Qualification *</label><input id="education-qualification" name="qualification" maxlength="255" required value="${escapeAdminHTML(record.qualification)}"></div>
+    <div class="form-group"><label for="education-field">Field of Study</label><input id="education-field" name="field_of_study" maxlength="255" value="${escapeAdminHTML(record.field_of_study)}"></div>
+    <div class="form-group"><label for="education-start">Start Date</label><input id="education-start" name="start_date" type="date" value="${dateValue(record.start_date)}"></div>
+    <div class="form-group"><label for="education-end">End / Graduation Date</label><input id="education-end" name="end_date" type="date" value="${dateValue(record.end_date)}"></div>
+    <div class="form-group"><label for="education-description">Description</label><textarea id="education-description" name="description" rows="4" maxlength="5000">${escapeAdminHTML(record.description)}</textarea></div>
+    <div class="form-group"><label for="education-certificate-url">Certificate URL (HTTPS)</label><input id="education-certificate-url" name="certificate_url" type="url" placeholder="https://…" value="${escapeAdminHTML(record.certificate_url)}"></div>
+    <div class="form-group"><label for="education-certificate">Upload certificate (PDF, JPEG, PNG, or WebP; up to 5 MB)</label><input id="education-certificate" name="certificate" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"></div>
+    ${hasCertificate ? `<div class="form-group"><label><input type="checkbox" name="remove_certificate" value="true"> Remove current certificate</label><p class="text-muted">The current certificate stays in place unless you upload a replacement, provide a new URL, or select this option.</p></div>` : ''}
+  `;
+  modal.classList.remove('hidden');
+
+  document.getElementById('modal-save').onclick = async () => {
+    if (!form.reportValidity()) return;
+    const formData = new FormData(form);
+    try {
+      await apiCallUpload(record.id ? `/education/${record.id}` : '/education', record.id ? 'PUT' : 'POST', formData);
+      closeModal();
+      await loadEducation();
+      showToast(record.id ? 'Education record updated' : 'Education record added');
+    } catch (error) {
+      showToast(error.message, 'error');
+    }
+  };
 }
 
 // Hero
@@ -691,7 +805,7 @@ document.getElementById('password-form').addEventListener('submit', async (e) =>
 // Check auth on load
 if (token) {
   try {
-    await apiCall('/admin/login'); // token validation endpoint doesn't exist, let's just show dashboard
+    await apiCall('/admin/verify', { method: 'POST' });
     document.getElementById('login-page').classList.add('hidden');
     document.getElementById('admin-page').classList.remove('hidden');
     loadSection('dashboard');
