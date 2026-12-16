@@ -756,12 +756,13 @@ async function loadHero() {
   const data = await apiCall('/hero');
   const form = document.getElementById('hero-form');
   form.innerHTML = `
-    <div class="form-group"><label>Greeting</label><input name="greeting" value="${data.greeting || ''}"></div>
-    <div class="form-group"><label>Name</label><input name="name" value="${data.name || ''}"></div>
-    <div class="form-group"><label>Title</label><input name="title" value="${data.title || ''}"></div>
-    <div class="form-group"><label>Subtitle</label><input name="subtitle" value="${data.subtitle || ''}"></div>
-    <div class="form-group"><label>Description</label><textarea name="description" rows="3">${data.description || ''}</textarea></div>
-    <div class="form-group"><label>Tagline</label><input name="tagline" value="${data.tagline || ''}"></div>
+    <div class="form-group"><label>Greeting</label><input name="greeting" value="${escapeAdminHTML(data.greeting)}"></div>
+    <div class="form-group"><label>Name</label><input name="name" value="${escapeAdminHTML(data.name)}"></div>
+    <div class="form-group"><label>Title</label><input name="title" value="${escapeAdminHTML(data.title)}"></div>
+    <div class="form-group"><label>Subtitle</label><input name="subtitle" value="${escapeAdminHTML(data.subtitle)}"></div>
+    <div class="form-group"><label>Description</label><textarea name="description" rows="3">${escapeAdminHTML(data.description)}</textarea></div>
+    <div class="form-group"><label>Tagline</label><textarea name="tagline" rows="2">${escapeAdminHTML(data.tagline)}</textarea></div>
+    <div class="form-group"><label>Availability label</label><input name="availability_text" value="${escapeAdminHTML(data.availability_text)}"></div>
     <div class="form-group"><label><input type="checkbox" name="available" ${data.available ? 'checked' : ''}> Available for opportunities</label></div>
     <button type="submit" class="btn btn-primary">Save</button>
   `;
@@ -782,8 +783,8 @@ async function loadAbout() {
   const data = await apiCall('/about');
   const form = document.getElementById('about-form');
   form.innerHTML = `
-    <div class="form-group"><label>Title</label><input name="title" value="${data.title || ''}"></div>
-    <div class="form-group"><label>Description</label><textarea name="description" rows="4">${data.description || ''}</textarea></div>
+    <div class="form-group"><label>Title</label><input name="title" value="${escapeAdminHTML(data.title)}"></div>
+    <div class="form-group"><label>Description</label><textarea name="description" rows="4">${escapeAdminHTML(data.description)}</textarea></div>
     <button type="submit" class="btn btn-primary">Save</button>
   `;
   form.onsubmit = async (e) => {
@@ -799,7 +800,7 @@ async function loadAbout() {
   const factsList = document.getElementById('quick-facts-list');
   factsList.innerHTML = facts.map(f => `
     <div class="list-row">
-      <div><strong>${f.label}</strong>: ${f.value}</div>
+      <div><strong>${escapeAdminHTML(f.label)}</strong>: ${escapeAdminHTML(f.value)}</div>
       <div class="actions">
         <button type="button" class="btn btn-sm btn-secondary edit-quick-fact" data-id="${f.id}">Edit</button>
         <button type="button" class="btn btn-sm btn-danger delete-quick-fact" data-id="${f.id}">Delete</button>
@@ -823,7 +824,7 @@ async function loadAbout() {
     btn.onclick = async () => {
       const fact = facts.find(f => f.id == btn.dataset.id);
       openModal('Edit Quick Fact', fact, async (data) => {
-        await apiCall(`/about/quick-facts/${btn.dataset.id}`, { method: 'POST', body: JSON.stringify(data) });
+        await apiCall(`/about/quick-facts/${btn.dataset.id}`, { method: 'PUT', body: JSON.stringify(data) });
         loadAbout();
       });
     };
@@ -836,7 +837,7 @@ async function loadSkills() {
   const list = document.getElementById('skills-list');
   list.innerHTML = skills.map(s => `
     <div class="list-row">
-      <div><strong>${s.name}</strong> <span class="tag">${s.icon}</span></div>
+      <div><strong>${escapeAdminHTML(s.name)}</strong> <span class="tag">${escapeAdminHTML(s.icon)}</span></div>
       <div class="actions">
         <button type="button" class="btn btn-sm btn-secondary edit-skill" data-id="${s.id}">Edit</button>
         <button type="button" class="btn btn-sm btn-danger delete-skill" data-id="${s.id}">Delete</button>
@@ -874,9 +875,9 @@ async function loadProjects() {
   list.innerHTML = projects.map(p => `
     <div class="list-row project-row">
       <div class="item-main">
-        <strong>${p.title}</strong>
-        <p class="item-desc">${p.description?.substring(0, 100)}...</p>
-        <div class="item-tags">${(p.tags || []).map(t => `<span class="tag">${t.name}</span>`).join(' ')}</div>
+        <strong>${escapeAdminHTML(p.title)}</strong>
+        <p class="item-desc">${escapeAdminHTML(p.description?.substring(0, 100))}...</p>
+        <div class="item-tags">${(p.tags || []).map(t => `<span class="tag">${escapeAdminHTML(t.name)}</span>`).join(' ')}</div>
       </div>
       <div class="actions">
         <button type="button" class="btn btn-sm btn-secondary edit-project" data-id="${p.id}">Edit</button>
@@ -918,8 +919,8 @@ async function loadTestimonials() {
   list.innerHTML = items.map(t => `
     <div class="list-row">
       <div class="item-main">
-        <p class="text-muted text-italic">"${t.quote}"</p>
-        <strong class="item-title">${t.client_name} ${t.company ? `— ${t.company}` : ''}</strong>
+        <p class="text-muted text-italic">"${escapeAdminHTML(t.quote)}"</p>
+        <strong class="item-title">${escapeAdminHTML(t.client_name)} ${t.company ? `— ${escapeAdminHTML(t.company)}` : ''}</strong>
       </div>
       <div class="actions">
         <button type="button" class="btn btn-sm btn-secondary edit-testimonial" data-id="${t.id}">Edit</button>
@@ -956,9 +957,9 @@ async function loadContact() {
   const data = await apiCall('/contact');
   const form = document.getElementById('contact-form');
   form.innerHTML = `
-    <div class="form-group"><label>Email</label><input name="email" value="${data.email || ''}"></div>
-    <div class="form-group"><label>Phone</label><input name="phone" value="${data.phone || ''}"></div>
-    <div class="form-group"><label>Location</label><input name="location" value="${data.location || ''}"></div>
+    <div class="form-group"><label>Email</label><input name="email" value="${escapeAdminHTML(data.email)}"></div>
+    <div class="form-group"><label>Phone</label><input name="phone" value="${escapeAdminHTML(data.phone)}"></div>
+    <div class="form-group"><label>Location</label><input name="location" value="${escapeAdminHTML(data.location)}"></div>
     <button type="submit" class="btn btn-primary">Save</button>
   `;
   form.onsubmit = async (e) => {
@@ -977,7 +978,7 @@ async function loadSocial() {
   const list = document.getElementById('social-list');
   list.innerHTML = items.map(s => `
     <div class="list-row">
-      <div><strong>${s.platform}</strong>: ${s.url}</div>
+      <div><strong>${escapeAdminHTML(s.platform)}</strong>: ${escapeAdminHTML(s.url)}</div>
       <div class="actions">
         <button type="button" class="btn btn-sm btn-secondary edit-social" data-id="${s.id}">Edit</button>
         <button type="button" class="btn btn-sm btn-danger delete-social" data-id="${s.id}">Delete</button>
@@ -1019,9 +1020,9 @@ function openModal(title, data, onSave, fields = {}) {
       return `<div class="form-group"><label><input type="checkbox" name="${key}" ${value ? 'checked' : ''}> ${label}</label></div>`;
     }
     if (fields[key]) {
-      return `<div class="form-group"><label>${label}</label><input name="${key}" value="${value || ''}"></div>`;
+      return `<div class="form-group"><label>${escapeAdminHTML(label)}</label><input name="${escapeAdminHTML(key)}" value="${escapeAdminHTML(value)}"></div>`;
     }
-    return `<div class="form-group"><label>${label}</label><input name="${key}" value="${value || ''}"></div>`;
+    return `<div class="form-group"><label>${escapeAdminHTML(label)}</label><input name="${escapeAdminHTML(key)}" value="${escapeAdminHTML(value)}"></div>`;
   }).join('');
   
   document.getElementById('modal').classList.remove('hidden');
