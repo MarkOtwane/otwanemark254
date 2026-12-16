@@ -285,7 +285,7 @@
     <form id="modal-form"></form>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" id="modal-cancel">Cancel</button>
-      <button type="submit" class="btn btn-primary" id="modal-save">Save</button>
+      <button type="button" class="btn btn-primary" id="modal-save">Save</button>
     </div>
   </div>
 </div>
@@ -293,7 +293,9 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname)
+  ? 'http://localhost:5000/api'
+  : '/api';
 let token = localStorage.getItem('admin_token');
 let currentSection = null;
 let editingId = null;
@@ -474,6 +476,10 @@ function openEducationModal(record = {}) {
     <div class="form-group"><label for="education-certificate">Upload certificate (PDF, JPEG, PNG, or WebP; up to 5 MB)</label><input id="education-certificate" name="certificate" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"></div>
     ${hasCertificate ? `<div class="form-group"><label><input type="checkbox" name="remove_certificate" value="true"> Remove current certificate</label><p class="text-muted">The current certificate stays in place unless you upload a replacement, provide a new URL, or select this option.</p></div>` : ''}
   `;
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    document.getElementById('modal-save').click();
+  };
   modal.classList.remove('hidden');
 
   document.getElementById('modal-save').onclick = async () => {

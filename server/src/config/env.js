@@ -1,5 +1,8 @@
 import dotenv from 'dotenv';
-dotenv.config({ quiet: true });
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+dotenv.config({ path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.env'), quiet: true });
 
 export const ENV = {
   PORT: process.env.PORT || 5000,

@@ -173,6 +173,8 @@ Open `http://localhost:8000/` for the portfolio and `http://localhost:8000/admin
 5. **Manage degree certificates:** In the education form, either provide an HTTPS certificate URL or upload one PDF, JPEG, PNG, or WebP file (maximum 5 MB). Uploads are stored outside the public web root in `server/private_uploads/education/`; only authenticated admin requests can upload, replace, or delete them. The public portfolio exposes a **View Certificate** link that opens uploaded files inline in a new tab. Since a certificate made available to visitors can still be saved by browser or network tools, the link is view-oriented, not download-proof. Back up the private upload directory and keep it persistent when deploying.
 6. **Database setup:** `npm run init-db` creates the `education` table along with the existing portfolio tables. No separate migration command is required. The server must have write access to its private upload directory for file certificates.
 
+On local pages at `localhost`, the frontend calls the API at `http://localhost:5000/api`. On other hosts it uses the same-origin `/api` path, so production hosting should reverse-proxy `/api` to the Express server.
+
 ## API Endpoints
 
 ### Public Endpoints
