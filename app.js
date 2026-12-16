@@ -2,8 +2,69 @@ const API_BASE = 'http://localhost:5000/api';
 
 async function apiCall(endpoint, options = {}) {
   const res = await fetch(`${API_BASE}${endpoint}`, options);
-  if (!res.ok) throw new Error(`API error: ${res.status}`);
+  if (!res.ok) {
+    let message = `API error: ${res.status}`;
+    try {
+      const error = await res.json();
+      message = error.error || message;
+    } catch {}
+    throw new Error(message);
+  }
   return res.json();
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[character]);
+}
+
+function formatEducationDate(date) {
+  if (!date) return '';
+  const parsed = new Date(`${String(date).slice(0, 10)}T00:00:00`);
+  return Number.isNaN(parsed.getTime()) ? '' : new Intl.DateTimeFormat(undefined, { month: 'short', year: 'numeric' }).format(parsed);
+}
+
+async function loadEducation() {
+  const list = document.getElementById('education-list');
+  if (!list) return;
+
+  try {
+    const records = await apiCall('/education');
+    list.setAttribute('aria-busy', 'false');
+    if (!records.length) {
+      list.innerHTML = '<p class="text-on-surface-variant text-center md:col-span-2">Education details will be shared here soon.</p>';
+      return;
+    }
+
+    list.innerHTML = records.map((record) => {
+      const start = formatEducationDate(record.start_date);
+      const end = formatEducationDate(record.end_date);
+      const dateRange = start && end ? `${start} – ${end}` : start ? `${start} – Present` : end || 'Dates not provided';
+      const certificateUrl = record.certificate_url || (record.has_certificate ? `${API_BASE}/education/${encodeURIComponent(record.id)}/certificate` : '');
+      const certificateLink = certificateUrl
+        ? `<a class="inline-flex items-center gap-2 text-primary font-semibold hover:underline mt-5" href="${escapeHTML(certificateUrl)}" target="_blank" rel="noopener noreferrer">View Certificate <span class="material-symbols-outlined text-lg">open_in_new</span></a>`
+        : '';
+
+      return `
+        <article class="glass-card rounded-2xl p-6 sm:p-8 reveal active">
+          <p class="text-sm font-semibold text-primary mb-3">${escapeHTML(dateRange)}</p>
+          <h3 class="text-xl font-bold mb-2">${escapeHTML(record.qualification)}</h3>
+          <p class="font-semibold text-on-surface-variant">${escapeHTML(record.institution_name)}</p>
+          ${record.field_of_study ? `<p class="text-sm text-on-surface-variant mt-2">${escapeHTML(record.field_of_study)}</p>` : ''}
+          ${record.description ? `<p class="text-on-surface-variant mt-4">${escapeHTML(record.description)}</p>` : ''}
+          ${certificateLink}
+        </article>`;
+    }).join('');
+  } catch (error) {
+    list.setAttribute('aria-busy', 'false');
+    list.innerHTML = `<p class="text-on-surface-variant text-center md:col-span-2" role="alert">Education records could not be loaded. Please try again later.</p>`;
+    console.error('Education API unavailable:', error);
+  }
 }
 
 async function loadHero() {
@@ -123,6 +184,7 @@ async function loadSocials() {
 document.addEventListener('DOMContentLoaded', () => {
   loadHero();
   loadSkills();
+  loadEducation();
   loadProjects();
   loadTestimonials();
   loadContact();

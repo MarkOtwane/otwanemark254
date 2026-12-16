@@ -40,8 +40,11 @@ const validateData = (body) => {
   }
 
   for (const date of [startDate, endDate]) {
-    if (date && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) !== date)) {
-      throw Object.assign(new Error('Dates must be valid calendar dates.'), { status: 400 });
+    if (date) {
+      const parsedDate = new Date(`${date}T00:00:00Z`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) {
+        throw Object.assign(new Error('Dates must be valid calendar dates.'), { status: 400 });
+      }
     }
   }
   if (startDate && endDate && startDate > endDate) {
@@ -144,12 +147,18 @@ export const updateEducation = async (req, res) => {
   let uploaded;
   try {
     const id = Number(req.params.id);
-    if (!Number.isSafeInteger(id) || id < 1) return res.status(400).json({ error: 'Invalid education record ID.' });
+    if (!Number.isSafeInteger(id) || id < 1) {
+      await removeFile(req.file?.filename);
+      return res.status(400).json({ error: 'Invalid education record ID.' });
+    }
 
     const data = validateData(req.body);
     const currentResult = await query('SELECT certificate_filename, certificate_mime_type, certificate_url FROM education WHERE id = $1', [id]);
     const current = currentResult.rows[0];
-    if (!current) return res.status(404).json({ error: 'Education record not found.' });
+    if (!current) {
+      await removeFile(req.file?.filename);
+      return res.status(404).json({ error: 'Education record not found.' });
+    }
     if (req.file) uploaded = await storeUpload(req.file);
 
     const removeCertificate = req.body.remove_certificate === 'true';
