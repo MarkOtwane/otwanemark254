@@ -50,7 +50,9 @@ portfolio-website/
 │       ├── index.js        # Express server entry point
 │       ├── config/
 │       │   ├── env.js      # Environment configuration
-│       │   └── database.js # PostgreSQL connection pool
+│       │   ├── database.js # PostgreSQL connection pool
+│       │   ├── siteDefaults.js
+│       │   └── initializeSiteData.js
 │       ├── controllers/    # Route handlers
 │       │   ├── adminController.js
 │       │   ├── educationController.js
@@ -206,6 +208,8 @@ On local pages at `localhost`, the frontend calls the API at `http://localhost:5
 | GET | `/api/projects/:id` | Get single project |
 | GET | `/api/education` | Get education records |
 | GET | `/api/education/:id/certificate` | View an uploaded certificate inline |
+| GET | `/api/site-content` | Get editable website copy and presentation settings |
+| GET | `/api/expertise` | Get expertise cards |
 | GET | `/api/testimonials` | Get all testimonials |
 | GET | `/api/contact` | Get contact information |
 | GET | `/api/social` | Get social media links |
@@ -223,6 +227,10 @@ All write operations listed below require `Authorization: Bearer <JWT>` except t
 | POST | `/api/education` | Create an education record (JWT required) |
 | PUT | `/api/education/:id` | Update an education record (JWT required) |
 | DELETE | `/api/education/:id` | Delete an education record and its uploaded certificate (JWT required) |
+| PUT | `/api/site-content` | Update website copy and presentation settings (JWT required) |
+| POST | `/api/expertise` | Create an expertise card (JWT required) |
+| PUT | `/api/expertise/:id` | Update an expertise card (JWT required) |
+| DELETE | `/api/expertise/:id` | Delete an expertise card (JWT required) |
 | POST | `/api/hero` | Update hero section |
 | DELETE | `/api/hero` | Delete hero data |
 | POST | `/api/about` | Update about section |
@@ -246,14 +254,13 @@ All write operations listed below require `Authorization: Bearer <JWT>` except t
 
 ### Frontend
 
-1. **Personal Information**: Edit `index.html` to update static content
-2. **Styling**: Modify `style.css` to change colors, fonts, layout
-3. **Profile Image**: Replace `mark.png` with your own image
-4. **Resume**: Replace `MARK OTWANE-1.pdf` with your CV
+- Use the **Admin Dashboard** to update portfolio information, section copy, profile image URL, and résumé URL.
+- Modify `style.css` and `index.html` directly for design, layout, and structural changes.
+- The admin light/dark theme is a dashboard-only preference saved in the current browser.
 
 ### Dynamic Content
 
-Portfolio content is stored in PostgreSQL and can be changed through the authenticated Admin Dashboard. Use **Website Content** for section headings and introductions, hero buttons and résumé link, profile image, quotes, contact form labels, and footer copy. Use the other dashboard sections for their structured records:
+Portfolio content is stored in PostgreSQL and can be changed through the authenticated Admin Dashboard. Use **Website Content** for browser title and description, section headings and introductions, hero buttons and résumé link, profile image, quotes, contact form labels, and footer copy. Use the other dashboard sections for their structured records:
 
 - Hero section (greeting, name, title, subtitle, description, availability)
 - About section (title, description, quick facts and statistics)
