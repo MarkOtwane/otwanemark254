@@ -810,15 +810,17 @@ document.getElementById('password-form').addEventListener('submit', async (e) =>
 
 // Check auth on load
 if (token) {
-  try {
-    await apiCall('/admin/verify', { method: 'POST' });
-    document.getElementById('login-page').classList.add('hidden');
-    document.getElementById('admin-page').classList.remove('hidden');
-    loadSection('dashboard');
-  } catch (e) {
-    localStorage.removeItem('admin_token');
-    token = null;
-  }
+  (async () => {
+    try {
+      await apiCall('/admin/verify', { method: 'POST' });
+      document.getElementById('login-page').classList.add('hidden');
+      document.getElementById('admin-page').classList.remove('hidden');
+      loadSection('dashboard');
+    } catch (e) {
+      localStorage.removeItem('admin_token');
+      token = null;
+    }
+  })();
 }
 </script>
 
