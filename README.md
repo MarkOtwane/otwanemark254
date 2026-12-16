@@ -196,6 +196,8 @@ On local pages at `localhost`, the frontend calls the API at `http://localhost:5
 
 ### Admin Endpoints
 
+All write operations listed below require `Authorization: Bearer <JWT>` except the login request. The verify endpoint requires a JWT as well.
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | POST | `/api/admin/login` | Admin login (returns a JWT) |

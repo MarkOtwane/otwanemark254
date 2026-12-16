@@ -13,6 +13,10 @@ const publicFields = `
 
 const removeFile = async (filename) => {
   if (!filename) return;
+  if (!/^[\da-f-]+\.(pdf|jpg|png|webp|upload)$/.test(filename)) {
+    console.error('Refusing to remove an education certificate with an invalid stored filename.');
+    return;
+  }
   try {
     await unlink(path.join(uploadDirectory, filename));
   } catch (error) {
@@ -216,9 +220,16 @@ export const viewCertificate = async (req, res) => {
       return res.status(500).json({ error: 'Certificate is unavailable.' });
     }
 
+    const mimeTypeByExtension = {
+      pdf: 'application/pdf',
+      jpg: 'image/jpeg',
+      png: 'image/png',
+      webp: 'image/webp',
+    };
+    const extension = path.extname(record.certificate_filename).slice(1);
     res.set({
-      'Content-Type': record.certificate_mime_type,
-      'Content-Disposition': `inline; filename="education-certificate-${id}.${path.extname(record.certificate_filename).slice(1)}"`,
+      'Content-Type': mimeTypeByExtension[extension],
+      'Content-Disposition': `inline; filename="education-certificate-${id}.${extension}"`,
       'X-Content-Type-Options': 'nosniff',
       'Cache-Control': 'public, max-age=300',
     });
