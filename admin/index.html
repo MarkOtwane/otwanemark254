@@ -669,6 +669,8 @@ async function loadWebsiteContent() {
       <details class="content-group" open>
         <summary>Hero buttons, image, and resume</summary>
         <div class="content-grid">
+          ${input('Browser page title', 'page_title')}
+          ${textarea('Search and social description', 'page_description')}
           ${input('Profile image URL or local path', 'profile_image_url')}
           ${input('Resume URL', 'resume_url')}
           ${input('Primary button label', 'hero_primary_label')}
@@ -683,7 +685,10 @@ async function loadWebsiteContent() {
         <div class="content-grid">
           ${textarea('Additional About paragraph', 'about_secondary_description')}
           ${input('Projects statistic', 'about_projects_stat')}
+          ${input('Projects statistic label', 'about_projects_label')}
           ${input('Experience statistic', 'about_experience_stat')}
+          ${input('Experience statistic label', 'about_experience_label')}
+          ${input('Quick facts heading', 'about_facts_heading')}
           ${input('Philosophy heading', 'philosophy_heading')}
           ${textarea('First philosophy paragraph', 'philosophy_paragraph_one')}
           ${textarea('Second philosophy paragraph', 'philosophy_paragraph_two')}
@@ -703,6 +708,7 @@ async function loadWebsiteContent() {
           ${textarea('Projects introduction', 'projects_description')}
           ${input('Projects link label', 'projects_all_label')}
           ${input('Projects link URL', 'projects_all_url')}
+          ${input('Project filter "All" label', 'projects_filter_all_label')}
           ${input('Testimonials heading', 'testimonials_heading')}
           ${textarea('Testimonials introduction', 'testimonials_description')}
         </div>
@@ -713,6 +719,13 @@ async function loadWebsiteContent() {
           ${input('Contact heading', 'contact_heading')}
           ${textarea('Contact introduction', 'contact_description')}
           ${input('Contact form endpoint (HTTPS)', 'contact_form_url')}
+          ${input('Contact name label', 'contact_name_label')}
+          ${input('Contact email label', 'contact_email_label')}
+          ${input('Contact message label', 'contact_message_label')}
+          ${input('Contact name placeholder', 'contact_name_placeholder')}
+          ${input('Contact email placeholder', 'contact_email_placeholder')}
+          ${input('Contact message placeholder', 'contact_message_placeholder')}
+          ${input('Contact form submit label', 'contact_submit_label')}
           ${textarea('Footer tagline', 'footer_tagline')}
           ${input('Footer credit label', 'footer_credit_label')}
           ${input('Footer credit URL', 'footer_credit_url')}

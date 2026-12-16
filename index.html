@@ -127,13 +127,14 @@
 			<div class="max-w-container-max mx-auto px-gutter h-20 flex justify-between items-center">
 				<a class="flex items-center gap-2" href="#home">
 					<span class="material-symbols-outlined material-symbols-filled text-primary text-3xl">terminal</span>
-					<span class="font-headline-md text-xl font-bold text-on-surface">Mark Otwane</span>
+					<span class="font-headline-md text-xl font-bold text-on-surface" id="nav-brand-name">Mark Otwane</span>
 				</a>
 
 				<div class="hidden md:flex items-center gap-stack-lg" id="primary-navigation">
 					<a class="nav-link font-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#home">Home</a>
 					<a class="nav-link font-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#about">About</a>
 					<a class="nav-link font-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#skills">Skills</a>
+					<a class="nav-link font-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#expertise">Expertise</a>
 					<a class="nav-link font-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#education">Education</a>
 					<a class="nav-link font-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#projects">Projects</a>
 					<a class="nav-link font-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#contact">Contact</a>
@@ -164,6 +165,7 @@
 			<a class="text-2xl font-bold" href="#about">About</a>
 			<a class="text-2xl font-bold" href="#philosophy">Philosophy</a>
 			<a class="text-2xl font-bold" href="#skills">Skills</a>
+			<a class="text-2xl font-bold" href="#expertise">Expertise</a>
 			<a class="text-2xl font-bold" href="#education">Education</a>
 			<a class="text-2xl font-bold" href="#projects">Projects</a>
 			<a class="text-2xl font-bold" href="#contact">Contact</a>
@@ -175,6 +177,7 @@
 			<a href="#about" data-target="about" data-label="About" aria-label="About"></a>
 			<a href="#philosophy" data-target="philosophy" data-label="Philosophy" aria-label="Philosophy"></a>
 			<a href="#skills" data-target="skills" data-label="Skills" aria-label="Skills"></a>
+			<a href="#expertise" data-target="expertise" data-label="Expertise" aria-label="Expertise"></a>
 			<a href="#education" data-target="education" data-label="Education" aria-label="Education"></a>
 			<a href="#testimonials" data-target="testimonials" data-label="Testimonials" aria-label="Testimonials"></a>
 			<a href="#contact" data-target="contact" data-label="Contact" aria-label="Contact"></a>
@@ -184,13 +187,13 @@
 		<header class="hero-section relative min-h-screen flex items-center overflow-hidden" id="home">
 			<div class="hero-layout relative z-10 max-w-container-max mx-auto px-gutter">
 				<div class="hero-portrait-column flex justify-center reveal delay-200">
-					<img class="hero-photo" src="./mark.png" alt="Mark Otwane - Software Engineer" width="1000" height="1500" loading="eager" fetchpriority="high" />
+					<img class="hero-photo" id="hero-photo" src="./mark.png" alt="Mark Otwane - Software Engineer" width="1000" height="1500" loading="eager" fetchpriority="high" />
 				</div>
 
 				<div class="hero-copy reveal">
 					<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary mb-6" id="hero-availability">
 						<span class="material-symbols-outlined text-sm material-symbols-filled">verified</span>
-						<span class="font-label-caps text-label-caps">AVAILABLE FOR OPPORTUNITIES</span>
+						<span class="font-label-caps text-label-caps" id="hero-availability-text">AVAILABLE FOR OPPORTUNITIES</span>
 					</div>
 
 					<h1 class="font-sans text-4xl sm:text-5xl lg:text-display text-on-surface mb-4 font-bold tracking-tight" id="hero-name">
@@ -202,36 +205,39 @@
 					<p class="font-body-lg text-body-lg text-on-surface-variant/90 max-w-xl mb-4" id="hero-description">
 						I create beautiful, functional and user-centered digital experiences that solve real-world problems.
 					</p>
-					<p class="font-body-lg text-body-lg text-primary font-semibold max-w-xl mb-10" id="hero-tagline">
+					<p class="font-body-lg text-body-lg text-primary font-semibold max-w-xl mb-10 whitespace-pre-line" id="hero-tagline">
 						A man of Limitless Possibilities.<br><span class="font-bold">#give_it_all</span>
 					</p>
 
 					<div class="hero-actions flex flex-wrap gap-4 mb-10">
 						<a
 							class="px-8 py-3 bg-gradient-to-r from-[#6366f1] to-[#0ea5e9] text-white font-bold rounded-lg hover:brightness-110 shadow-lg hover:shadow-primary/20 transition-all relative overflow-hidden"
+							id="hero-primary-link"
 							href="#projects"
 							data-ripple
 							data-ripple-tint="white"
 						>
-							View Projects
+							<span id="hero-primary-label">View Projects</span>
 						</a>
 						<a
 							class="px-8 py-3 glass-card text-on-surface font-bold rounded-lg hover:bg-on-surface/10 transition-all relative overflow-hidden"
+							id="hero-secondary-link"
 							href="#contact"
 							data-ripple
 							data-ripple-tint="primary"
 						>
-							Contact Me
+							<span id="hero-secondary-label">Contact Me</span>
 						</a>
 						<a
 							class="px-8 py-3 text-primary border border-primary/30 hover:bg-primary/10 rounded-lg transition-all relative overflow-hidden"
+							id="hero-resume-link"
 							href="https://docs.google.com/document/d/1r4snkaaciF3vH-895hGN5rwstweFeoOyTBtIpTnyP3g/edit?usp=sharing"
 							target="_blank"
 							rel="noopener noreferrer"
 							data-ripple
 							data-ripple-tint="primary"
 						>
-							Download Resume
+							<span id="hero-resume-label">Download Resume</span>
 						</a>
 					</div>
 
@@ -268,30 +274,30 @@
 			<div class="max-w-container-max mx-auto px-gutter">
 				<div class="grid lg:grid-cols-2 gap-stack-lg items-center">
 					<div class="reveal">
-						<h2 class="font-headline-lg text-3xl sm:text-headline-lg mb-6 font-bold">About <span class="text-primary">Me</span></h2>
-						<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+						<h2 class="font-headline-lg text-3xl sm:text-headline-lg mb-6 font-bold" id="about-heading">About <span class="text-primary">Me</span></h2>
+						<p class="font-body-lg text-body-lg text-on-surface-variant mb-6" id="about-description">
 							Mark is a software engineer with 3+ years of experience in creating impactful digital solutions.Skilled in Python automation, React &amp; TypeScript on the frontend, Node JS on the backend, and databases
 							like Postgres, MongoDB, Prisma, and NeonDB.
 						</p>
-						<p class="font-body-md text-body-md text-on-surface-variant/80 mb-8">
+						<p class="font-body-md text-body-md text-on-surface-variant/80 mb-8" id="about-secondary-description">
 							When I'm not coding, you can find me exploring new technologies, contributing to open source projects, or
 							sharing knowledge with the developer community.
 						</p>
 						<div class="grid grid-cols-2 gap-4">
 							<div class="p-6 glass-card rounded-xl text-center">
-								<div class="text-primary font-bold text-4xl mb-1 counter" data-count-to="50" data-suffix="+">0+</div>
-								<p class="text-xs text-on-surface-variant">Completed Projects</p>
+								<div class="text-primary font-bold text-4xl mb-1 counter" id="about-projects-stat" data-count-to="50" data-suffix="+">0+</div>
+								<p class="text-xs text-on-surface-variant" id="about-projects-label">Completed Projects</p>
 							</div>
 							<div class="p-6 glass-card rounded-xl text-center">
-								<div class="text-primary font-bold text-4xl mb-1 counter" data-count-to="3" data-suffix="+">0+</div>
-								<p class="text-xs text-on-surface-variant">Years of Experience</p>
+								<div class="text-primary font-bold text-4xl mb-1 counter" id="about-experience-stat" data-count-to="3" data-suffix="+">0+</div>
+								<p class="text-xs text-on-surface-variant" id="about-experience-label">Years of Experience</p>
 							</div>
 						</div>
 					</div>
 
 					<div class="glass-card p-8 rounded-2xl reveal delay-200">
-						<h3 class="text-xl font-bold mb-6 text-primary">Quick Facts</h3>
-						<div class="space-y-4">
+						<h3 class="text-xl font-bold mb-6 text-primary" id="about-facts-heading">Quick Facts</h3>
+						<div class="space-y-4" id="quick-facts-list">
 							<div class="flex justify-between items-center py-3 border-b border-outline-variant">
 								<span class="font-semibold text-on-surface">Location</span>
 								<span class="text-on-surface-variant">Chuka, Kenya</span>
@@ -317,15 +323,15 @@
 		<!-- Philosophy & Quotes Section -->
 		<section class="py-section-gap bg-surface-container-lowest/50" id="philosophy">
 			<div class="max-w-container-max mx-auto px-gutter text-center">
-				<h2 class="font-headline-lg text-3xl sm:text-headline-lg mb-12 font-bold reveal">My <span class="text-primary">Philosophy</span></h2>
+				<h2 class="font-headline-lg text-3xl sm:text-headline-lg mb-12 font-bold reveal" id="philosophy-heading">My <span class="text-primary">Philosophy</span></h2>
 
 				<div class="max-w-3xl mx-auto mb-12 reveal">
-					<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+					<p class="font-body-lg text-body-lg text-on-surface-variant mb-6" id="philosophy-paragraph-one">
 						I believe software turns imagination into reality. Every project begins with an idea and becomes a solution
 						that serves people. I love the process — the problem-solving, the late-night debugging, the small win when
 						something finally clicks into place.
 					</p>
-					<p class="font-body-lg text-body-lg text-on-surface-variant">
+					<p class="font-body-lg text-body-lg text-on-surface-variant" id="philosophy-paragraph-two">
 						I build with discipline, curiosity, and purpose, and to keep learning one project at a time. My faith
 						shapes how I work: it calls me to integrity, humility, excellence, and genuine service to the people who use
 						what I build.
@@ -344,8 +350,8 @@
 		<section class="py-section-gap" id="skills">
 			<div class="max-w-container-max mx-auto px-gutter">
 				<div class="text-center mb-16 reveal">
-					<h2 class="font-headline-lg text-3xl sm:text-headline-lg mb-4 font-bold">Technical <span class="text-primary">Ecosystem</span></h2>
-					<p class="text-on-surface-variant">A curated list of technologies I use to build reliable, modern software.</p>
+					<h2 class="font-headline-lg text-3xl sm:text-headline-lg mb-4 font-bold" id="skills-heading">Technical <span class="text-primary">Ecosystem</span></h2>
+					<p class="text-on-surface-variant" id="skills-description">A curated list of technologies I use to build reliable, modern software.</p>
 				</div>
 
 				<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 reveal" id="skills-grid">
@@ -442,13 +448,13 @@
 		</section>
 
 		<!-- Core Services Section -->
-		<section class="py-section-gap bg-surface-container-lowest/50">
+		<section class="py-section-gap bg-surface-container-lowest/50" id="expertise">
 			<div class="max-w-container-max mx-auto px-gutter">
 				<div class="text-center mb-16 reveal">
-					<h2 class="font-headline-lg text-3xl sm:text-headline-lg mb-4 font-bold">Core <span class="text-primary">Expertise</span></h2>
-					<p class="text-on-surface-variant">Specialized areas where I deliver the most value.</p>
+					<h2 class="font-headline-lg text-3xl sm:text-headline-lg mb-4 font-bold" id="expertise-heading">Core <span class="text-primary">Expertise</span></h2>
+					<p class="text-on-surface-variant" id="expertise-description">Specialized areas where I deliver the most value.</p>
 				</div>
-				<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+				<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal" id="expertise-grid">
 					<div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition-all">
 						<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
 							<span class="material-symbols-outlined text-primary">devices</span>
@@ -543,8 +549,8 @@
 		<section class="py-section-gap bg-surface-container-low" id="education">
 			<div class="max-w-container-max mx-auto px-gutter">
 				<div class="text-center mb-12 reveal">
-					<h2 class="font-headline-lg text-3xl sm:text-headline-lg mb-4 font-bold">My <span class="text-primary">Education</span></h2>
-					<p class="text-on-surface-variant">Academic background and qualifications.</p>
+					<h2 class="font-headline-lg text-3xl sm:text-headline-lg mb-4 font-bold" id="education-heading">My <span class="text-primary">Education</span></h2>
+					<p class="text-on-surface-variant" id="education-description">Academic background and qualifications.</p>
 				</div>
 				<div id="education-list" class="grid md:grid-cols-2 gap-stack-lg" aria-live="polite" aria-busy="true">
 					<p class="text-on-surface-variant text-center md:col-span-2" role="status">Loading education records…</p>
@@ -557,19 +563,15 @@
 			<div class="max-w-container-max mx-auto px-gutter">
 				<div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-6 reveal">
 					<div>
-						<h2 class="font-headline-lg text-3xl sm:text-headline-lg mb-4 font-bold">Selected <span class="text-primary">Work</span></h2>
-						<p class="text-on-surface-variant">A showcase of technical mastery and design precision.</p>
+						<h2 class="font-headline-lg text-3xl sm:text-headline-lg mb-4 font-bold" id="projects-heading">Selected <span class="text-primary">Work</span></h2>
+						<p class="text-on-surface-variant" id="projects-description">A showcase of technical mastery and design precision.</p>
 					</div>
-					<a class="text-primary flex items-center gap-2 font-bold hover:gap-4 transition-all" href="https://github.com/MarkOtwane" target="_blank" rel="noopener noreferrer">
-						All Projects <span class="material-symbols-outlined">arrow_forward</span>
+					<a class="text-primary flex items-center gap-2 font-bold hover:gap-4 transition-all" id="projects-all-link" href="https://github.com/MarkOtwane" target="_blank" rel="noopener noreferrer">
+						<span id="projects-all-label">All Projects</span> <span class="material-symbols-outlined">arrow_forward</span>
 					</a>
 				</div>
 
-				<div class="flex flex-wrap gap-3 mb-10 reveal" role="group" aria-label="Filter projects">
-					<button type="button" class="filter-btn active px-4 py-2 rounded-full text-sm font-medium border border-outline-variant text-on-surface-variant transition-all" data-filter="all">All</button>
-					<button type="button" class="filter-btn px-4 py-2 rounded-full text-sm font-medium border border-outline-variant text-on-surface-variant transition-all" data-filter="angular">Angular</button>
-					<button type="button" class="filter-btn px-4 py-2 rounded-full text-sm font-medium border border-outline-variant text-on-surface-variant transition-all" data-filter="nest">NestJS</button>
-					<button type="button" class="filter-btn px-4 py-2 rounded-full text-sm font-medium border border-outline-variant text-on-surface-variant transition-all" data-filter="express">Express</button>
+				<div class="flex flex-wrap gap-3 mb-10 reveal" id="project-filters" role="group" aria-label="Filter projects">
 				</div>
 
 				<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-stack-lg reveal" id="project-list">
@@ -759,43 +761,12 @@
 			<div class="max-w-container-max mx-auto px-gutter">
 				<div class="grid lg:grid-cols-2 gap-stack-lg items-start">
 					<div class="reveal">
-						<h2 class="font-headline-lg text-3xl sm:text-headline-lg mb-6 font-bold">Let's Build Something <span class="text-primary">Exceptional</span></h2>
-						<p class="text-on-surface-variant mb-8">Have a project in mind? Fill out the form or reach out directly below.</p>
-						<div class="space-y-6">
+						<h2 class="font-headline-lg text-3xl sm:text-headline-lg mb-6 font-bold" id="contact-heading">Let's Build Something <span class="text-primary">Exceptional</span></h2>
+						<p class="text-on-surface-variant mb-8" id="contact-description">Have a project in mind? Fill out the form or reach out directly below.</p>
+						<div class="space-y-6" id="contact-social-links" aria-live="polite">
 							<a class="flex items-center gap-4 group" id="contact-email" href="mailto:otwanemark003@gmail.com">
-								<div class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-primary shrink-0">
-									<span class="material-symbols-outlined">mail</span>
-								</div>
-								<div>
-									<div class="text-xs text-on-surface-variant uppercase tracking-widest font-label-caps">Email</div>
-									<div class="font-bold group-hover:text-primary transition-colors">otwanemark254@gmail.com</div>
-								</div>
-							</a>
-							<a class="flex items-center gap-4 group" href="https://www.linkedin.com/in/mark-otwane-800871349/" target="_blank" rel="noopener noreferrer">
-								<div class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-primary shrink-0">
-									<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-										<path
-											d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037c-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85c3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.06 2.06 0 0 1-2.063-2.065a2.064 2.064 0 1 1 2.063 2.065m1.782 13.019H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"
-										/>
-									</svg>
-								</div>
-								<div>
-									<div class="text-xs text-on-surface-variant uppercase tracking-widest font-label-caps">LinkedIn</div>
-									<div class="font-bold group-hover:text-primary transition-colors">@otwanemark</div>
-								</div>
-							</a>
-							<a class="flex items-center gap-4 group" href="https://github.com/MarkOtwane" target="_blank" rel="noopener noreferrer">
-								<div class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-primary shrink-0">
-									<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-										<path
-											d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-										/>
-									</svg>
-								</div>
-								<div>
-									<div class="text-xs text-on-surface-variant uppercase tracking-widest font-label-caps">GitHub</div>
-									<div class="font-bold group-hover:text-primary transition-colors">@MarkOtwane</div>
-								</div>
+								<div class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-primary shrink-0"><span class="material-symbols-outlined">mail</span></div>
+								<div><div class="text-xs text-on-surface-variant uppercase tracking-widest font-label-caps">Email</div><div class="font-bold group-hover:text-primary transition-colors">otwanemark254@gmail.com</div></div>
 							</a>
 						</div>
 					</div>
@@ -804,22 +775,24 @@
 						<form class="space-y-6" id="contact-form" method="POST" action="https://formspree.io/f/xkoayrjd">
 							<div class="grid md:grid-cols-2 gap-6">
 								<div class="space-y-2">
-									<label class="text-sm font-bold ml-1" for="name">Name</label>
+									<label class="text-sm font-bold ml-1" for="name" id="contact-name-label">Name</label>
 									<input
 										class="w-full bg-surface-container border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/30 focus:border-primary text-on-surface p-3 outline-none transition-all"
 										id="name"
 										name="name"
+										data-site-placeholder="contact_name_placeholder"
 										placeholder="Your name"
 										required
 										type="text"
 									/>
 								</div>
 								<div class="space-y-2">
-									<label class="text-sm font-bold ml-1" for="email">Email</label>
+									<label class="text-sm font-bold ml-1" for="email" id="contact-email-label">Email</label>
 									<input
 										class="w-full bg-surface-container border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/30 focus:border-primary text-on-surface p-3 outline-none transition-all"
 										id="email"
 										name="email"
+										data-site-placeholder="contact_email_placeholder"
 										placeholder="you@example.com"
 										required
 										type="email"
@@ -827,11 +800,12 @@
 								</div>
 							</div>
 							<div class="space-y-2">
-								<label class="text-sm font-bold ml-1" for="message">Message</label>
+								<label class="text-sm font-bold ml-1" for="message" id="contact-message-label">Message</label>
 								<textarea
 									class="w-full bg-surface-container border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/30 focus:border-primary text-on-surface p-3 outline-none transition-all"
 									id="message"
 									name="message"
+									data-site-placeholder="contact_message_placeholder"
 									placeholder="Tell me about your project..."
 									required
 									rows="4"
@@ -870,9 +844,9 @@
 					<div>
 						<a class="flex items-center gap-2 mb-3" href="#home">
 							<span class="material-symbols-outlined text-primary text-2xl material-symbols-filled">terminal</span>
-							<span class="font-headline-md text-xl font-bold text-on-surface">Mark Otwane</span>
+							<span class="font-headline-md text-xl font-bold text-on-surface" id="footer-name">Mark Otwane</span>
 						</a>
-						<p class="text-on-surface-variant text-sm max-w-xs">Building impactful digital solutions with discipline, curiosity, and purpose.</p>
+						<p class="text-on-surface-variant text-sm max-w-xs" id="footer-tagline">Building impactful digital solutions with discipline, curiosity, and purpose.</p>
 					</div>
 
 					<nav class="flex flex-col gap-3" aria-label="Footer navigation">
@@ -883,7 +857,7 @@
 						<a class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#contact">Contact</a>
 					</nav>
 
-					<div class="flex items-start gap-3">
+					<div class="flex items-start gap-3" id="footer-social-links">
 						<a class="w-10 h-10 rounded-lg glass-card flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="https://github.com/MarkOtwane" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
 							<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 								<path
@@ -909,10 +883,10 @@
 				</div>
 
 				<div class="pt-8 border-t border-outline-variant flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-on-surface-variant">
-					<p>&copy; 2026 Mark Otwane. All rights reserved.</p>
+					<p id="footer-copyright">&copy; 2026 Mark Otwane. All rights reserved.</p>
 					<p>
 						Designed &amp; Developed by
-						<a class="text-primary hover:underline font-semibold" href="https://microtech-solutions.onrender.com/" target="_blank" rel="noopener noreferrer">Microtech Solutions</a>
+						<a class="text-primary hover:underline font-semibold" id="footer-credit" href="https://microtech-solutions.onrender.com/" target="_blank" rel="noopener noreferrer">Microtech Solutions</a>
 					</p>
 				</div>
 			</div>
@@ -1059,24 +1033,21 @@
 
 			// Project filters
 			(function () {
-				const buttons = document.querySelectorAll(".filter-btn");
-				const cards = document.querySelectorAll(".project-card");
-				buttons.forEach((btn) => {
-					btn.addEventListener("click", () => {
-						buttons.forEach((b) => {
-							b.classList.remove("active", "bg-primary", "text-on-primary", "border-primary");
-						});
-						btn.classList.add("active", "bg-primary", "text-on-primary", "border-primary");
-						const filter = btn.getAttribute("data-filter");
-						cards.forEach((card) => {
-							if (filter === "all") return (card.style.display = "");
-							const tags = card.getAttribute("data-tags") || "";
-							card.style.display = tags.includes(filter) ? "" : "none";
-						});
+				const filters = document.getElementById("project-filters");
+				if (!filters) return;
+				filters.addEventListener("click", (event) => {
+					const button = event.target.closest(".filter-btn");
+					if (!button) return;
+					filters.querySelectorAll(".filter-btn").forEach((item) => {
+						item.classList.remove("active", "bg-primary", "text-on-primary", "border-primary");
+					});
+					button.classList.add("active", "bg-primary", "text-on-primary", "border-primary");
+					const filter = button.dataset.filter;
+					document.querySelectorAll(".project-card").forEach((card) => {
+						const tags = (card.dataset.tags || "").toLowerCase().split(/\s+/);
+						card.style.display = filter === "all" || tags.includes(filter.toLowerCase()) ? "" : "none";
 					});
 				});
-				const activeBtn = document.querySelector(".filter-btn.active");
-				if (activeBtn) activeBtn.classList.add("bg-primary", "text-on-primary", "border-primary");
 			})();
 
 			// Project preview modal
@@ -1185,47 +1156,6 @@
 				});
 			})();
 
-			// Dynamic inspirational quote generator
-			(function () {
-				const quoteText = document.getElementById("quote-text");
-				if (!quoteText) return;
-
-				const quotes = [
-					"Great software begins with a simple idea.",
-					"Code with excellence. Build with purpose.",
-					"Faith gives purpose. Code creates solutions.",
-					"Every bug solved is another lesson learned.",
-					"Keep learning. Keep building. Keep serving.",
-					"Discipline turns ideas into working software.",
-					"Creativity is intelligence having fun with code.",
-					"Innovation is born where curiosity meets consistency.",
-					"Serve people well, and your code will matter.",
-					"Excellence is a habit, not an accident.",
-					"Every line of code is a small act of purpose.",
-					"Problems are just features waiting to be understood.",
-					"Growth happens one commit at a time.",
-					"Purposeful work outlasts perfect code.",
-					"Humility keeps a good engineer teachable.",
-					"An idea becomes real the moment you start building.",
-				];
-
-				let currentIndex = Math.floor(Math.random() * quotes.length);
-				quoteText.textContent = quotes[currentIndex];
-
-				function showNextQuote() {
-					let nextIndex = Math.floor(Math.random() * quotes.length);
-					if (quotes.length > 1) {
-						while (nextIndex === currentIndex) nextIndex = Math.floor(Math.random() * quotes.length);
-					}
-					currentIndex = nextIndex;
-					quoteText.classList.add("fading");
-					setTimeout(() => {
-						quoteText.textContent = quotes[currentIndex];
-						quoteText.classList.remove("fading");
-					}, 400);
-				}
-				setInterval(showNextQuote, 30000);
-			})();
 		</script>
 	<script src="app.js"></script>
 </body>
