@@ -11,7 +11,7 @@ export const DEFAULT_SITE_CONTENT = {
   about_secondary_description: "When I'm not coding, you can find me exploring new technologies, contributing to open source projects, or sharing knowledge with the developer community.",
   about_projects_stat: '50+',
   about_projects_label: 'Completed Projects',
-  about_experience_stat: '3+',
+  about_experience_stat: '',
   about_experience_label: 'Years of Experience',
   about_facts_heading: 'Quick Facts',
   philosophy_heading: 'My Philosophy',

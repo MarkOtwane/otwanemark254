@@ -7,7 +7,7 @@ export const getHero = async (req, res) => {
       greeting: 'Hi, I am',
       name: 'Mark Otwane',
       title: 'Software Engineer',
-      subtitle: 'Python Expert | React | Node JS | React Native',
+      subtitle: 'React | Node.js | NestJS | Express | PostgreSQL',
       description: 'I create beautiful, functional and user-centered digital experiences that solve real-world problems.',
       available: true,
       availability_text: 'AVAILABLE FOR OPPORTUNITIES',

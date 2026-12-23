@@ -10,7 +10,7 @@ async function seed() {
   await query(`DELETE FROM project_tags; DELETE FROM projects; DELETE FROM testimonials; DELETE FROM skills; DELETE FROM quick_facts; DELETE FROM about; DELETE FROM hero; DELETE FROM contact; DELETE FROM social_links; DELETE FROM expertise;`);
   await initializeSiteData(query);
 
-  await query(`INSERT INTO hero (greeting, name, title, subtitle, description, available, availability_text, tagline) VALUES ('Hi, I am', 'Mark Otwane', 'Software Engineer', 'Python Expert | React | Node JS | React Native', 'I create beautiful, functional and user-centered digital experiences that solve real-world problems.', true, 'AVAILABLE FOR OPPORTUNITIES', 'A man of Limitless Possibilities. #give_it_all')`);
+  await query(`INSERT INTO hero (greeting, name, title, subtitle, description, available, availability_text, tagline) VALUES ('Hi, I am', 'Mark Otwane', 'Full-Stack JavaScript Developer', 'React | Node.js | NestJS | Express | PostgreSQL', 'I create beautiful, functional and user-centered digital experiences that solve real-world problems.', true, 'AVAILABLE FOR OPPORTUNITIES', 'A man of Limitless Possibilities. #give_it_all')`);
 
   await query(`INSERT INTO about (title, description) VALUES ('About Me', 'Highly motivated software engineer with 2+ years of experience in creating impactful digital solutions.')`);
 
