@@ -369,33 +369,6 @@ async function loadEducation() {
   }
 }
 
-async function loadTestimonials() {
-  try {
-    const [items, content] = await Promise.all([apiCall('/testimonials'), getSiteContent().catch(() => ({}))]);
-    const section = document.getElementById('testimonials-section');
-    if (!section) return;
-    section.innerHTML = `
-      <div class="max-w-container-max mx-auto px-gutter">
-        <div class="text-center mb-16 reveal">
-          <h2 class="font-headline-lg text-3xl sm:text-headline-lg mb-4 font-bold" id="testimonials-heading"></h2>
-          <p class="text-on-surface-variant" id="testimonials-description"></p>
-        </div>
-        <div class="grid md:grid-cols-2 gap-stack-lg reveal">
-          ${items.map((item) => `
-            <blockquote class="glass-card p-8 rounded-2xl">
-              <span class="material-symbols-outlined text-primary text-4xl mb-3 block material-symbols-filled">format_quote</span>
-              <p class="text-on-surface-variant italic mb-4">"${escapeHTML(item.quote)}"</p>
-              <footer class="font-semibold text-on-surface not-italic">— ${escapeHTML(item.client_name)}${item.company ? `, ${escapeHTML(item.company)}` : ''}</footer>
-            </blockquote>`).join('') || '<p class="text-center text-on-surface-variant md:col-span-2">Testimonials will be added soon.</p>'}
-        </div>
-      </div>`;
-    setAccentHeading('testimonials-heading', content.testimonials_heading);
-    setText('testimonials-description', content.testimonials_description);
-  } catch (error) {
-    console.error('Testimonials API unavailable:', error);
-  }
-}
-
 async function loadContact() {
   try {
     const [contact, socials] = await Promise.all([apiCall('/contact'), apiCall('/social')]);
@@ -451,7 +424,6 @@ document.addEventListener('DOMContentLoaded', () => {
   loadExpertise();
   loadEducation();
   loadProjects();
-  loadTestimonials();
   loadContact();
   loadSocials();
 });
