@@ -65,7 +65,6 @@ export const DEFAULT_SITE_CONTENT = {
 
 export const DEFAULT_EXPERTISE = [
   { title: 'Full-Stack Web Development', description: 'End-to-end development of dynamic, scalable web applications.', icon: 'devices' },
-  { title: 'Mobile Application Development', description: 'Building responsive mobile experiences with React Native.', icon: 'smartphone' },
   { title: 'Software Development', description: 'Writing clean, maintainable, well-tested software.', icon: 'terminal' },
   { title: 'REST API Development', description: 'Designing secure, documented, and efficient backend APIs.', icon: 'settings_ethernet' },
   { title: 'Authentication & Authorization', description: 'Implementing secure login flows, sessions, and access control.', icon: 'lock' },
