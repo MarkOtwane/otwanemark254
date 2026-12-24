@@ -495,7 +495,7 @@ function loadSection(section) {
 // Education
 async function loadEducation() {
   const list = document.getElementById('education-list');
-  list.innerHTML = '<div class="empty-state"><p>Loading education records…</p></div>';
+  list.innerHTML = '<div class="empty-state"><p>No education records.</p></div>';
   try {
     const records = await apiCall('/education');
     list.innerHTML = records.map((record) => {
