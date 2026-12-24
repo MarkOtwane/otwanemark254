@@ -1,8 +1,8 @@
 export const DEFAULT_SITE_CONTENT = {
   page_title: 'Mark Otwane - Software Engineer Portfolio',
-  page_description: 'Mark Otwane - Software Engineer specializing in Python, Angular, NestJS. Full-stack developer with 2+ years of experience building impactful digital solutions.',
+  page_description: 'Mark Otwane - Full-Stack JavaScript Developer. React, Node.js, NestJS, Express and PostgreSQL.',
   profile_image_url: './mark.png',
-  resume_url: 'https://docs.google.com/document/d/1r4snkaaciF3vH-895hGN5rwstweFeoOyTBtIpTnyP3g/edit?usp=sharing',
+  resume_url: 'https://drive.google.com/file/d/1V6ErxtwQkWp9aT5ky1MoLbFqcnR03FbO/view?usp=sharing',
   hero_primary_label: 'View Projects',
   hero_primary_url: '#projects',
   hero_secondary_label: 'Contact Me',
@@ -71,7 +71,6 @@ export const DEFAULT_EXPERTISE = [
   { title: 'Database Design', description: 'Structuring relational and NoSQL databases for scale and clarity.', icon: 'schema' },
   { title: 'Cloud Deployment', description: 'Shipping and hosting applications on modern cloud platforms.', icon: 'cloud_upload' },
   { title: 'Performance Optimization', description: 'Profiling and tuning applications for speed and efficiency.', icon: 'speed' },
-  { title: 'Python Automation', description: 'Task automation and scripting that eliminates repetitive workflows, processes files and data, and optimizes day-to-day operations with practical, purpose-built automation tools and scripts.', icon: 'terminal' },
   { title: 'Git & GitHub', description: 'Version control with Git and repository management on GitHub, keeping history clean, collaborative, and reliable across every project.', icon: 'commit' },
   { title: 'CI/CD with GitHub Actions', description: 'Automating development workflows with GitHub Actions — from automated testing to deployment pipelines — for fast, repeatable, and dependable releases.', icon: 'account_tree' },
 ];

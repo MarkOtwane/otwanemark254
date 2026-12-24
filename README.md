@@ -1,6 +1,6 @@
 # Mark Otwane - Portfolio Website
 
-A modern, responsive portfolio website showcasing my skills as a Software Engineer specializing in Python, React, and Node JS.
+A modern, responsive portfolio website showcasing my skills as a Software Engineer specializing in JavaScript, React, and Node JS.
 
 ## Features
 
