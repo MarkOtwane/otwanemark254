@@ -303,14 +303,16 @@ async function loadProjects() {
       const imageURL = safeURL(project.image_url, { relative: true });
       const liveURL = safeURL(project.live_url);
       const sourceURL = safeURL(project.github_url);
+      const imageMarkup = imageURL ? `
+        <div class="project-thumb h-56 overflow-hidden relative">
+          <img class="w-full h-full object-cover" src="${escapeHTML(imageURL)}" alt="${escapeHTML(project.title)}" loading="lazy" />
+          <div class="overlay absolute inset-0 bg-black/50 flex items-center justify-center gap-4">
+            ${liveURL ? `<a href="${escapeHTML(liveURL)}" target="_blank" rel="noopener noreferrer" class="p-3 bg-white text-black rounded-full hover:scale-110 transition-transform" aria-label="Open ${escapeHTML(project.title)} live demo"><span class="material-symbols-outlined block">open_in_new</span></a>` : ''}
+          </div>
+        </div>` : '';
       return `
         <article class="project-card glass-card rounded-2xl overflow-hidden flex flex-col" data-tags="${escapeHTML(tags.join(' '))}">
-          <div class="project-thumb h-56 overflow-hidden relative">
-            ${imageURL ? `<img class="w-full h-full object-cover" src="${escapeHTML(imageURL)}" alt="${escapeHTML(project.title)}" loading="lazy" />` : '<div class="w-full h-full flex items-center justify-center text-on-surface-variant">Project image unavailable</div>'}
-            <div class="overlay absolute inset-0 bg-black/50 flex items-center justify-center gap-4">
-              ${liveURL ? `<a href="${escapeHTML(liveURL)}" target="_blank" rel="noopener noreferrer" class="p-3 bg-white text-black rounded-full hover:scale-110 transition-transform" aria-label="Open ${escapeHTML(project.title)} live demo"><span class="material-symbols-outlined block">open_in_new</span></a>` : ''}
-            </div>
-          </div>
+          ${imageMarkup}
           <div class="p-8 flex flex-col flex-1">
             <div class="flex gap-2 mb-4 flex-wrap">${tags.map((tag) => `<span class="px-3 py-1 glass-card rounded-full text-[10px] font-mono text-primary uppercase tracking-widest">${escapeHTML(tag)}</span>`).join('')}</div>
             <h3 class="text-xl font-bold mb-3">${escapeHTML(project.title)}</h3>

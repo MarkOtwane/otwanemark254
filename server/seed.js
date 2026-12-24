@@ -52,13 +52,14 @@ async function seed() {
   `);
 
   await query(`INSERT INTO projects (title, description, image_url, live_url, github_url, sort_order, featured) VALUES 
-    ('Chuka Eats', 'Live food-delivery platform in production since August 2026. React frontend, Express and MongoDB backend. I handle deployment, maintenance, vendor onboarding, support and marketing.', NULL, 'https://chukaeats.co.ke/', NULL, 1, true),
-    ('Parcel Pilot', 'Parcel delivery system built as part of an Agile team at Teach2Give. NestJS REST APIs with PostgreSQL.', NULL, 'https://parcel-pilot-tau.vercel.app/', NULL, 2, true),
-    ('FitNation', 'Fitness application with a React frontend and an Express backend.', NULL, 'https://fit-nation-web.vercel.app/', NULL, 3, true),
-    ('Photographer website', 'Website for a photographer showcasing visual galleries, services, and elegant content presentation.', NULL, 'https://photograph-studio.vercel.app/', NULL, 4, true)
+    ('Chuka Eats', 'Food delivery application for Chuka.', NULL, 'https://chukaeats.co.ke/', NULL, 1, true),
+    ('Parcel Pilot', 'Parcel delivery system.', NULL, 'https://parcel-pilot-tau.vercel.app/', NULL, 2, true),
+    ('FitNation', 'Gym application built independently.', NULL, 'https://fit-nation-web.vercel.app/', NULL, 3, true),
+    ('Photographer website', 'Website for a photographer showcasing visual galleries, services, and elegant content presentation. Built with HTML and CSS.', NULL, 'https://photograph-studio.vercel.app/', NULL, 4, true),
+    ('Deliverance Church Dagani', 'Church website.', NULL, 'https://dcndagani.org/', NULL, 5, true)
   `);
 
-  const projects = await query('SELECT id FROM projects');
+  const projects = await query('SELECT id FROM projects ORDER BY sort_order, id');
   await query(`INSERT INTO project_tags (project_id, name, color) VALUES 
     (${projects.rows[0].id}, 'React', ''),
     (${projects.rows[0].id}, 'Express', ''),
@@ -68,7 +69,11 @@ async function seed() {
     (${projects.rows[2].id}, 'React', ''),
     (${projects.rows[2].id}, 'Express', ''),
     (${projects.rows[3].id}, 'HTML', ''),
-    (${projects.rows[3].id}, 'CSS', '')
+    (${projects.rows[3].id}, 'CSS', ''),
+    (${projects.rows[4].id}, 'PHP', ''),
+    (${projects.rows[4].id}, 'JavaScript', ''),
+    (${projects.rows[4].id}, 'HTML', ''),
+    (${projects.rows[4].id}, 'CSS', '')
   `);
 
   await query(`INSERT INTO contact (email, phone, location) VALUES ('otwanemark254@gmail.com', '', 'Chuka, Kenya')`);
