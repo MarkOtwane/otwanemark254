@@ -132,9 +132,6 @@ function applySiteContent(content) {
   setText('about-experience-label', content.about_experience_label);
   setStat('about-projects-stat', content.about_projects_stat);
   setStat('about-experience-stat', content.about_experience_stat);
-  setAccentHeading('philosophy-heading', content.philosophy_heading);
-  setText('philosophy-paragraph-one', content.philosophy_paragraph_one);
-  setText('philosophy-paragraph-two', content.philosophy_paragraph_two);
 
   for (const id of ['skills', 'expertise', 'education', 'projects', 'testimonials', 'contact']) {
     setAccentHeading(`${id}-heading`, content[`${id}_heading`]);
@@ -330,45 +327,6 @@ async function loadProjects() {
   }
 }
 
-async function loadEducation() {
-  const list = document.getElementById('education-list');
-  if (!list) return;
-  try {
-    const records = await apiCall('/education');
-    list.setAttribute('aria-busy', 'false');
-    if (!records.length) {
-      list.innerHTML = '<p class="text-on-surface-variant text-center md:col-span-2">Education details will be shared here soon.</p>';
-      return;
-    }
-    list.innerHTML = records.map((record) => {
-      const formatDate = (date) => {
-        if (!date) return '';
-        const parsed = new Date(`${String(date).slice(0, 10)}T00:00:00`);
-        return Number.isNaN(parsed.getTime()) ? '' : new Intl.DateTimeFormat(undefined, { month: 'short', year: 'numeric' }).format(parsed);
-      };
-      const start = formatDate(record.start_date);
-      const end = formatDate(record.end_date);
-      const dateRange = start && end ? `${start} – ${end}` : start ? `${start} – Present` : end || 'Dates not provided';
-      const certificateURL = record.has_certificate
-        ? `${API_BASE}/education/${encodeURIComponent(record.id)}/certificate`
-        : safeURL(record.certificate_url);
-      return `
-        <article class="glass-card rounded-2xl p-6 sm:p-8 reveal active">
-          <p class="text-sm font-semibold text-primary mb-3">${escapeHTML(dateRange)}</p>
-          <h3 class="text-xl font-bold mb-2">${escapeHTML(record.qualification)}</h3>
-          <p class="font-semibold text-on-surface-variant">${escapeHTML(record.institution_name)}</p>
-          ${record.field_of_study ? `<p class="text-sm text-on-surface-variant mt-2">${escapeHTML(record.field_of_study)}</p>` : ''}
-          ${record.description ? `<p class="text-on-surface-variant mt-4">${escapeHTML(record.description)}</p>` : ''}
-          ${certificateURL ? `<a class="inline-flex items-center gap-2 text-primary font-semibold hover:underline mt-5" href="${escapeHTML(certificateURL)}" target="_blank" rel="noopener noreferrer">View Certificate <span class="material-symbols-outlined text-lg">open_in_new</span></a>` : ''}
-        </article>`;
-    }).join('');
-  } catch (error) {
-    list.setAttribute('aria-busy', 'false');
-    list.innerHTML = '<p class="text-on-surface-variant text-center md:col-span-2" role="alert">Education records could not be loaded. Please try again later.</p>';
-    console.error('Education API unavailable:', error);
-  }
-}
-
 async function loadContact() {
   try {
     const [contact, socials] = await Promise.all([apiCall('/contact'), apiCall('/social')]);
@@ -422,7 +380,6 @@ document.addEventListener('DOMContentLoaded', () => {
   loadAbout();
   loadSkills();
   loadExpertise();
-  loadEducation();
   loadProjects();
   loadContact();
   loadSocials();
